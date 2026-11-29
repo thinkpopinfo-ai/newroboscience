@@ -1731,5 +1731,32 @@
       ["Al Jazeera: Pakistani astronaut to join China's next space station mission", "https://aljazeera.com/news/2026/11/7/pakistani-astronaut-to-join-chinas-next-space-station-mission"],
       ["CGTN: First foreign astronaut set to visit China's space station", "https://news.cgtn.com/news/2026-11-07/First-foreign-astronaut-set-to-visit-China-s-space-station-1RS6aTZm5he/p.html"]
     ]
+  },
+  {
+    "slug": "bridgebio-welgemda-ribitol-first-lgmd2i-r9-fda-approval",
+    "field": "biotech",
+    "date": "2026-11-29",
+    "title": "A Sugar Alcohol Becomes the First Approved Treatment for a Rare Muscular Dystrophy",
+    "dek": "The FDA has given full approval to BridgeBio's Welgemda, an oral form of ribitol, as the first therapy for limb-girdle muscular dystrophy type 2I/R9, after a Phase 3 trial showed faster walking and better breathing at one year.",
+    "tags": ["Muscular dystrophy", "Rare disease", "FDA approval", "Ribitol", "BridgeBio"],
+    "body": [
+      ["p", "On November 23, 2026, the U.S. Food and Drug Administration granted traditional approval to Welgemda (BBP-418, ribitol), a pill developed by BridgeBio Pharma for limb-girdle muscular dystrophy type 2I/R9, often shortened to LGMD2I/R9. According to BridgeBio and the Muscular Dystrophy Association (MDA), it is the first treatment ever approved for this inherited condition. Until now, care has been limited to managing symptoms. The approval covers adults and children who weigh at least 30 kilograms."],
+      ["h2", "A missing sugar coat on muscle"],
+      ["p", "LGMD2I/R9 is caused by mutations in a gene called FKRP. When that gene works poorly, cells cannot properly attach chains of sugar molecules to a protein called alpha-dystroglycan. That sugar coating lets the protein anchor muscle fibers to the tissue around them. Without it, muscle cells are fragile and slowly break down. Weakness usually starts in the hips and thighs, then the shoulders and arms, and many patients later develop breathing and heart problems."],
+      ["p", "The idea behind the drug grew out of decades of basic research. The MDA credits Kevin Campbell at the University of Iowa with showing how faulty sugar modification of alpha-dystroglycan weakens muscle, and preclinical work led by Qi Long Lu at Wake Forest University with building the case for ribitol. Ribitol is a simple sugar alcohol that is one of the building blocks of that sugar chain. Giving it by mouth is meant to push the weakened pathway to make more of the coating."],
+      ["h2", "What the trial showed"],
+      ["p", "The approval rests on a planned 12-month interim analysis of FORTIFY, a randomized, double-blind, placebo-controlled Phase 3 study. BridgeBio reports that the drug met its primary and key secondary endpoints. Levels of properly glycosylated alpha-dystroglycan rose within three months and stayed higher at a year. Creatine kinase, a blood marker of muscle damage, fell substantially."],
+      ["p", "The functional results are what make this approval notable. On a timed 100-meter test, patients on Welgemda walked 0.27 meters per second faster than those on placebo after 12 months. Lung capacity, measured as forced vital capacity, improved by about 3 percent on the drug while it declined by about 2 percent on placebo, a gap of roughly 5 percentage points. Matthew Wicklund, a neurologist at UT Health San Antonio, said it is \"the first time any therapy has shown this kind of functional improvement\" in the disease. It was generally well tolerated; diarrhea was the most common side effect, with no serious cases."],
+      ["h2", "What comes next"],
+      ["p", "Important questions remain. The efficacy data cover only one year, and the full 36-month analysis is still to come, with topline results expected in late 2027 or early 2028. Smaller children are not yet covered, and BridgeBio plans studies for them starting in the first half of 2027. The drug is not approved outside the U.S.; the company intends to seek European approval in 2028 using the longer-term data. The MDA also stresses that genetic testing will matter more now, since patients need a confirmed FKRP diagnosis to benefit."],
+      ["take", "Viraj's perspective: What I find striking is how simple the intervention is. Rather than editing a gene or delivering a virus, the team is feeding a struggling enzyme pathway more of a raw ingredient it needs, and the payoff shows up in walking speed and breathing, not just a lab marker. That is a useful template for other glycosylation disorders. The thing to watch is durability: if the 36-month FORTIFY data show the gains holding or growing, this becomes a true disease-modifying therapy rather than a one-year bump."]
+    ],
+    "credit": "Research and development by BridgeBio Pharma and the FORTIFY Phase 3 investigators, building on foundational work by Kevin P. Campbell (University of Iowa) and Qi Long Lu (Wake Forest University), with support from the Muscular Dystrophy Association. Coverage via BridgeBio/GlobeNewswire, the MDA, Zacks/Yahoo Finance and PharmaShots.",
+    "sources": [
+      ["BridgeBio via GlobeNewswire: Welgemda (BBP-418, Ribitol) Receives Traditional Approval as the First and Only Treatment for Individuals Living with LGMD2I/R9", "https://www.globenewswire.com/news-release/2026/11/23/3408902/0/en/welgemda-bbp-418-ribitol-receives-traditional-approval-as-the-first-and-only-treatment-for-individuals-living-with-lgmd2i-r9.html"],
+      ["Muscular Dystrophy Association: First-Ever Treatment for Limb-Girdle Muscular Dystrophy Type 2I/R9 Approved by FDA", "https://www.mda.org/press-releases/first-ever-treatment-for-limb-girdle-muscular-dystrophy-type-2ir9-approved-by-fda-a-milestone-for-a"],
+      ["Zacks via Yahoo Finance: BBIO Wins FDA Nod for Rare Muscle Disease Drug, Its Second Product", "https://sg.finance.yahoo.com/news/bbio-wins-fda-nod-rare-170800564.html"],
+      ["PharmaShots: BridgeBio Receives the US FDA's Approval for Welgemda as the First Treatment for LGMD2I/R9", "https://pharmashots.com/38022/bridgebio-welgemda-fda-approval-lgmd2i-r9"]
+    ]
   }
 ]
