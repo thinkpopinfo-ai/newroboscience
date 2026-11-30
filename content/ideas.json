@@ -429,5 +429,33 @@
         "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/"
       ]
     ]
+  },
+  {
+    "slug": "letting-wearables-show-whether-a-sugar-therapy-is-rebuilding-muscle",
+    "date": "2026-11-30",
+    "field": "biotech",
+    "title": "Letting Wearables Show Whether a Sugar Therapy Is Rebuilding Muscle",
+    "summary": "The first drug for LGMD2I/R9 was judged on clinic tests a year apart. A Bayesian model fusing wearable gait and breathing data with blood biomarkers could show, patient by patient, whether it is working far sooner.",
+    "post": "bridgebio-welgemda-ribitol-first-lgmd2i-r9-fda-approval",
+    "concept": [
+      "On November 23, 2026, the U.S. Food and Drug Administration gave traditional approval to BridgeBio Pharma's Welgemda (BBP-418), an oral form of the sugar alcohol ribitol, for limb-girdle muscular dystrophy type 2I/R9. BridgeBio and the Muscular Dystrophy Association describe it as the first treatment ever approved for the condition, which is caused by mutations in the FKRP gene that leave the muscle protein alpha-dystroglycan without the sugar coating it needs to anchor muscle fibers. The approach builds on work credited to Kevin Campbell at the University of Iowa and Qi Long Lu at Wake Forest University. In the 12-month interim analysis of the Phase 3 FORTIFY trial, BridgeBio reports that properly glycosylated alpha-dystroglycan rose within three months, the muscle-damage marker creatine kinase fell substantially, patients on the drug walked 0.27 meters per second faster than those on placebo on a timed 100-meter test, and forced vital capacity improved by about 3 percent on the drug while declining by about 2 percent on placebo. These are group averages from clinic visits months apart. The full 36-month analysis is not expected until late 2027 or early 2028, and studies in smaller children are only planned to start in 2027. For an individual patient or family, the practical question of whether the drug is working for them, and whether that benefit is holding, is answered slowly and coarsely.",
+      "The proposal is to build a per-patient Bayesian state-space model that estimates a hidden quantity, the functional integrity of the patient's muscle, from several imperfect signals at once. Two of those signals would come from the routine blood and tissue measures already used in the trial: glycosylated alpha-dystroglycan, where available, and creatine kinase. The others would come from consumer-grade wearables worn at home: walking speed, cadence and stair or sit-to-stand events from a hip- or ankle-worn motion sensor, chosen because the disease usually weakens the hips and thighs first, and breathing rate and chest-wall motion during sleep, chosen because breathing decline is one of the most serious complications. A hierarchical structure would let the model borrow strength across patients who share the same FKRP variant, which matters in a rare disease where every individual dataset is small. Its output would be a running estimate, with honest uncertainty bands, of each patient's trajectory and of how likely it is that the patient is a responder, updated every week rather than every few months. This draws directly on Viraj's interest in physics-informed prognostics and Bayesian uncertainty quantification, and on his work with wearable sensing in closed-loop systems: the core task is the same as forecasting fatigue in a rocket part from sparse sensors, only here the structure being monitored is muscle.",
+      "The concept could be tested in stages. First, in an observational cohort of people with LGMD2I/R9, wearable-derived walking speed would be checked against the timed 100-meter test and breathing metrics against spirometry, to learn whether the home measures are reliable enough to detect changes of the size FORTIFY reported. Second, the model could be run alongside an open-label extension or post-approval registry, asking a simple, pre-registered question: using only the first three months of data, how well does it predict each patient's 12-month change in walking speed and lung capacity, compared with biomarkers alone? Third, if it predicts well, the same framework could support the planned pediatric studies, where home-based measures may be easier for young children than clinic tests. If it works, the payoff is twofold: patients and clinicians would see early and continuously whether the therapy is helping, and rare-disease trials for related glycosylation disorders could become smaller and faster because each participant would contribute dense data rather than a handful of clinic visits. If it fails, that would also be useful, since it would show that wearable signals in this disease are too noisy to replace or supplement standard functional tests."
+    ],
+    "questions": [
+      "Does an early rise in glycosylated alpha-dystroglycan predict lasting functional benefit in individual patients, or only on average across a trial population?",
+      "Which wearable-derived measures of gait and breathing are sensitive and reliable enough in LGMD2I/R9 to detect changes as small as those seen in FORTIFY, given day-to-day variation in fatigue and activity?",
+      "How much can a hierarchical model safely borrow across patients sharing an FKRP variant before it hides real individual differences in disease course and drug response?"
+    ],
+    "sources": [
+      [
+        "BridgeBio via GlobeNewswire: Welgemda (BBP-418, Ribitol) Receives Traditional Approval as the First and Only Treatment for Individuals Living with LGMD2I/R9",
+        "https://www.globenewswire.com/news-release/2026/11/23/3408902/0/en/welgemda-bbp-418-ribitol-receives-traditional-approval-as-the-first-and-only-treatment-for-individuals-living-with-lgmd2i-r9.html"
+      ],
+      [
+        "Muscular Dystrophy Association: First-Ever Treatment for Limb-Girdle Muscular Dystrophy Type 2I/R9 Approved by FDA",
+        "https://www.mda.org/press-releases/first-ever-treatment-for-limb-girdle-muscular-dystrophy-type-2ir9-approved-by-fda-a-milestone-for-a"
+      ]
+    ]
   }
 ]
