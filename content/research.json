@@ -118,6 +118,24 @@
   ]
  },
  {
+  "title": "A Seal-versus-Crack Design Window for Polymer 6 % (Luer) Connectors: Axisymmetric Finite-Element, Thermo-Viscoelastic and Monte Carlo Analysis of Leakage and Environmental Stress Cracking",
+  "doi": "10.2139/ssrn.7750939",
+  "date": "2026",
+  "type": "preprint",
+  "venue": "Elsevier BV",
+  "authors": [
+   "Viraj Gajera"
+  ],
+  "url": "https://doi.org/10.2139/ssrn.7750939",
+  "abstract": "Small-bore 6 % (Luer) connectors fail in two opposing ways. Too little contact pressure lets them leak or separate. Too much hoop strain lets the polycarbonate (PC) female hub crack once it meets disinfectants, lipids or drug carriers, a failure known as environmental stress cracking (ESC). Regulators continue to report leaks and breakage in plastic syringes and fluid-path components, yet design practice still treats the two failure modes separately, and the standard test assembly force is a single value. This paper derives a closed-form seal-versus-crack design window for the connector. The model couples taper-wedge mechanics, Lamé thick-cylinder theory, a power-law relaxation modulus fitted to datasheet creep moduli, Arrhenius time-temperature shifting and two-body thermal-mismatch compliance. It is corrected by an axisymmetric quadratic finite-element (FE) model of the hub, verified against the Lamé solution to 9 × 10-4 % and mesh-converged with a grid convergence index of 1.1 × 10-4 %. The FE results show that a contact band at the hub mouth raises peak hoop strain by up to 19 % above Lamé, whereas a deep band lowers it by up to 69 %. At the ISO assembly force of 27.5 N, a mouth band covering 25 % of the engagement length gives 0.88 % bore strain, above the published critical strains of PC in cyclohexanone (0.73 %) and acetone (0.37 %). Contact pressure relaxes 18 % in 7 d at 23 • C, but the strain that drives ESC does not. A 2 5 factorial analysis and 2 × 10 5-sample Monte Carlo simulation show that neither force control nor taperconformance screening alone closes the window. Combining a 30 N torque-limited assembly, a 1.2 mm wall and a contact-fraction acceptance limit of 0.5 lowers the predicted cyclohexanone-crack probability from 16.9 % to 0.017 % and the 7-d seal-loss probability from 1.4 % to 0.014 %, under stated assumptions.",
+  "audiences": [
+   "Human spaceflight health",
+   "NASA Human Research Program",
+   "Spacecraft materials",
+   "NASA Langley"
+  ]
+ },
+ {
   "title": "Self-Healing Polymer Composites for Smart Manufacturing",
   "doi": "10.5281/zenodo.19597240",
   "date": "",
