@@ -1758,5 +1758,32 @@
       ["Zacks via Yahoo Finance: BBIO Wins FDA Nod for Rare Muscle Disease Drug, Its Second Product", "https://sg.finance.yahoo.com/news/bbio-wins-fda-nod-rare-170800564.html"],
       ["PharmaShots: BridgeBio Receives the US FDA's Approval for Welgemda as the First Treatment for LGMD2I/R9", "https://pharmashots.com/38022/bridgebio-welgemda-fda-approval-lgmd2i-r9"]
     ]
+  },
+  {
+    "slug": "nasa-europa-clipper-earth-flyby-gravity-assist-dec-2026",
+    "field": "aerospace",
+    "date": "2026-12-01",
+    "title": "Europa Clipper Swings Home for One Last Push Toward Jupiter",
+    "dek": "On December 3, NASA's Europa Clipper will pass about 2,000 miles from Earth, borrowing our planet's gravity for a speed boost and using the encounter to test its science instruments before the long cruise to Jupiter.",
+    "tags": ["Europa Clipper", "NASA", "Gravity assist", "Jupiter", "Planetary science"],
+    "body": [
+      ["p", "NASA's Europa Clipper spacecraft is about to make a brief return visit. On Thursday, December 3, 2026, the probe will sweep past Earth at a distance of roughly 2,000 miles (about 3,200 kilometers), according to NASA's mission page, which was updated on November 25. Tech Times and Orbital Wire put closest approach at about 3:14 p.m. Eastern time, west of Africa. The encounter will bend the spacecraft's path and increase its speed, setting it on course to reach Jupiter in April 2030."],
+      ["h2", "Borrowing speed from a planet"],
+      ["p", "A gravity assist works a little like a slingshot. As a spacecraft falls toward a planet, the planet's gravity pulls on it and swings it around. Because the planet itself is moving around the Sun, the spacecraft can leave with more speed, or a new direction, than it arrived with, all without burning extra fuel. This lets a mission carry less propellant and launch on a smaller rocket than a direct trip would need."],
+      ["p", "Europa Clipper has done this once already. On March 1, 2025, it flew about 550 miles (884 kilometers) above Mars. That pass actually slowed the spacecraft relative to the Sun, pulling its orbit inward so that it could fall back toward Earth for this second assist. NASA has not published an exact figure for the speed gain from the Earth flyby. Project scientist Robert Pappalardo of NASA's Jet Propulsion Laboratory (JPL) described the maneuver as dropping into Earth's gravity well, following its curve, and shooting back out."],
+      ["h2", "A dress rehearsal with a known target"],
+      ["p", "The flyby is also a chance to check the science payload against something scientists understand very well: our own planet. According to Tech Times and Orbital Wire, which summarize NASA's mission blog, the team plans to run its instruments during the pass. The magnetometer, built by JPL and UCLA and mounted on a long boom, will be calibrated against Earth's well-mapped magnetic field. The thermal camera, E-THEMIS, will observe Earth regularly during the approach, and the ultraviolet spectrograph will take measurements that can be compared with NASA's Lunar Reconnaissance Orbiter. During the Mars flyby, the radar instrument completed its first end-to-end test and the thermal camera ran a calibration sequence. JPL staff scientist Erin Leonard put the goal simply: \"The things we practice now will set us up for success at Europa.\""],
+      ["p", "Members of the public can follow along through NASA's Eyes on the Solar System simulation. Orbital Wire notes that observers near the flyby track with fairly large hobby telescopes may be able to spot the spacecraft, though no brightness estimate has been published."],
+      ["h2", "Why Europa matters"],
+      ["p", "Europa, one of Jupiter's large moons, is thought to hide a salt-water ocean beneath its icy crust, which makes it one of the most promising places to ask whether conditions for life exist beyond Earth. After arriving at Jupiter, Europa Clipper is planned to make dozens of close passes over the moon; Tech Times and Orbital Wire put the count at 49. The mission is managed for NASA by JPL, which is run by Caltech, and was developed in partnership with the Johns Hopkins University Applied Physics Laboratory."],
+      ["take", "Viraj's perspective: Gravity assists are one of the most elegant tricks in spaceflight, turning orbital mechanics into free speed. What I'll be watching is the instrument data. A clean magnetometer calibration against Earth's field matters a lot, because detecting Europa's hidden ocean depends partly on measuring tiny magnetic signals that the ocean induces. If the checkouts go well on December 3, the next big milestone is arrival at Jupiter in 2030."]
+    ],
+    "credit": "Mission led by NASA's Jet Propulsion Laboratory (managed by Caltech) with the Johns Hopkins University Applied Physics Laboratory, for NASA's Science Mission Directorate; magnetometer built by JPL and UCLA. Coverage via NASA, Tech Times, Orbital Wire and KeepTrack.",
+    "sources": [
+      ["NASA Science: Europa Clipper Earth Flyby, Ways to Participate", "https://science.nasa.gov/mission/europa-clipper/earth-flyby/"],
+      ["Tech Times: Europa Clipper Earth Flyby December 3 Runs All Nine Instruments, Calibrates Magnetometer", "https://www.techtimes.com/articles/331552/20261125/europa-clipper-earth-flyby-december-3-runs-all-nine-instruments-calibrates-magnetometer.htm"],
+      ["Orbital Wire: Europa Clipper Earth Flyby Dec. 3", "https://orbital-wire.com/launch-mission-tracking/europa-clipper-earth-flyby-december-2026/"],
+      ["KeepTrack: Why Europa Clipper Is Coming Back to Earth", "https://keeptrack.space/deep-dive/europa-clipper-earth-gravity-assist"]
+    ]
   }
 ]
