@@ -8,3 +8,10 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=600"
+
+# Old address -> new domain (permanent), so Google moves rankings to newroboscience.com
+[[redirects]]
+  from = "https://newroboscience.netlify.app/*"
+  to = "https://newroboscience.com/:splat"
+  status = 301
+  force = true
