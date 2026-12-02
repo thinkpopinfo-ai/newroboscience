@@ -2,7 +2,7 @@
    Input: posts array (oldest first, as stored in _source/posts.json) + asset texts.
    Output: { "path": "file contents", ... } for the whole site. */
 (function (root) {
-  const SITE = "https://newroboscience.netlify.app";
+  const SITE = "https://newroboscience.com";
   const AUTHOR = "Viraj Gajera";
   const ROLE = "Research and Development Engineer";
   const EMAIL = "virajgajera5@gmail.com";
