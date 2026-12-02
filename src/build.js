@@ -528,6 +528,7 @@
     }
     out["favicon.svg"] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#05080f"/><ellipse cx="16" cy="16" rx="12" ry="5" fill="none" stroke="#5cd3ff" stroke-width="2" transform="rotate(-30 16 16)"/><circle cx="16" cy="16" r="4" fill="#ffb547"/><circle cx="26" cy="10" r="2" fill="#79f2b0"/></svg>`;
     out["netlify.toml"] = `[[headers]]\n  for = "/assets/*"\n  [headers.values]\n    Cache-Control = "public, max-age=3600"\n`;
+    out["_redirects"] = `https://newroboscience.netlify.app/* https://newroboscience.com/:splat 301!\nhttp://newroboscience.netlify.app/* https://newroboscience.com/:splat 301!\n`;
     out["assets/style.css"] = assets.style;
     out["assets/app.js"] = assets.app;
     if (assets.virajLab) out["viraj-lab/index.html"] = assets.virajLab;
