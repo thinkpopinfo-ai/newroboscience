@@ -4,7 +4,7 @@
 (function (root) {
   const SITE = "https://newroboscience.com";
   const AUTHOR = "Viraj Gajera";
-  const ROLE = "Research and Development Engineer";
+  const ROLE = "Research and Development Manager";
   const EMAIL = "virajgajera5@gmail.com";
   const PLACE = "New York, USA";
   const ORCID = "https://orcid.org/0009-0003-5123-7729";
@@ -77,7 +77,7 @@
     const url = SITE + path;
     if (desc.length > 158) { desc = desc.slice(0, 155).replace(/\s+\S*$/, "") + "…"; }
     const ld = [
-      { "@context": "https://schema.org", "@type": "Person", "@id": SITE + "/#viraj", name: AUTHOR, url: SITE + "/about/", jobTitle: ROLE, alumniOf: [{ "@type": "CollegeOrUniversity", name: "Nirma University", address: "Ahmedabad, India" }], email: "mailto:" + EMAIL, address: { "@type": "PostalAddress", addressLocality: "New York", addressRegion: "NY", addressCountry: "US" }, ...(ORCID ? { sameAs: [ORCID], identifier: ORCID } : {}), knowsAbout: ["Robotics", "Aerospace engineering", "Biotechnology", "Science communication"] },
+      { "@context": "https://schema.org", "@type": "Person", "@id": SITE + "/#viraj", name: AUTHOR, url: SITE + "/about/", jobTitle: ROLE, alumniOf: [{ "@type": "CollegeOrUniversity", name: "Nirma University", address: "Ahmedabad, India" }], email: "mailto:" + EMAIL, address: { "@type": "PostalAddress", addressLocality: "New York", addressRegion: "NY", addressCountry: "US" }, ...(ORCID ? { sameAs: [ORCID, "https://nyit.academia.edu/VirajGajera", "https://sciprofiles.com/profile/viraj_gajera", "https://www.quora.com/profile/Viraj-Gajera"], identifier: ORCID } : {}), knowsAbout: ["Computational multiphysics", "Aerospace propulsion", "Thermal protection systems", "Physics-informed prognostics", "Additive manufacturing", "Biomedical engineering", "Hydrocephalus biomechanics", "Humanoid robotics", "Quality engineering", "Robotics", "Aerospace engineering", "Biotechnology"] },
       { "@context": "https://schema.org", "@type": "WebSite", name: BRAND, url: SITE + "/", author: { "@id": SITE + "/#viraj" }, publisher: { "@id": SITE + "/#viraj" }, description: TAGLINE },
     ];
     if (extraLd) ld.push(extraLd);
@@ -185,7 +185,7 @@
       <span class="field-glyph">${v.glyph}</span><span class="field-name">${v.name}</span>
       <span class="field-count">${String(counts[k]).padStart(2, "0")} transmissions</span></button>`).join("");
     const tick = posts.slice(0, 12);
-    const desc = `${BRAND} by ${AUTHOR}: daily research transmissions on robotics, aerospace and biotech, explained clearly and credited to the scientists behind them.`;
+    const desc = `${BRAND} by ${AUTHOR}: research briefings on robotics, aerospace and biotech every two days, explained clearly and credited to the scientists behind them.`;
     return head(`${BRAND} by ${AUTHOR} | Robotics, Aerospace & Biotech Research`, desc, "/") + `
 <main id="main">
 <section class="hero">
@@ -291,7 +291,7 @@
     const ld = [{ "@context": "https://schema.org", "@type": "ProfilePage", mainEntity: { "@id": SITE + "/#viraj" }, description: prof.headline }]
       .concat(works.map(w => ({ "@context": "https://schema.org", "@type": "ScholarlyArticle", name: w.title, author: { "@id": SITE + "/#viraj", "@type": "Person", name: AUTHOR }, about: w.area, ...(w.doi ? { identifier: { "@type": "PropertyValue", propertyID: "DOI", value: w.doi }, url: doiUrl(w.doi), sameAs: doiUrl(w.doi) } : {}) })));
     const ldOne = { "@context": "https://schema.org", "@graph": ld.map(({ "@context": _, ...x }) => x) };
-    return head(`Meet ${AUTHOR}: Research and Development Engineer | ${BRAND}`, `${AUTHOR} is a Research and Development Engineer in New York working on computational multiphysics, aerospace propulsion, physics-informed prognostics, biomedical engineering and intelligent manufacturing.`, "/about/", ldOne, "profile") + `
+    return head(`Meet ${AUTHOR}: ${ROLE} | ${BRAND}`, `${AUTHOR} is a ${ROLE} in New York working on computational multiphysics, aerospace propulsion, physics-informed prognostics, biomedical engineering and intelligent manufacturing.`, "/about/", ldOne, "profile") + `
 <main id="main" class="about-page">
   <section class="profile-hero wrap">
     <div class="sig big">VG</div>
