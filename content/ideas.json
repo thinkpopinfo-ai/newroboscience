@@ -457,5 +457,32 @@
         "https://www.mda.org/press-releases/first-ever-treatment-for-limb-girdle-muscular-dystrophy-type-2ir9-approved-by-fda-a-milestone-for-a"
       ]
     ]
+  },
+  {
+    "slug": "robots-that-remember-what-they-hid-inside-the-part",
+    "date": "2026-12-03",
+    "field": "robotics",
+    "title": "Robots That Remember What They Hid Inside the Part",
+    "summary": "MIT's Workspace Models give robots a compact memory of salient past moments. Trained on hidden-defect risk, the same idea could let assembly robots certify steps that end up buried and uninspectable.",
+    "concept": [
+      "On December 1, 2026, MIT News reported work from MIT CSAIL and Carnegie Mellon University on giving robots a lightweight long-term memory. In the paper \"Workspace Models: Lightweight Robotic Memory via Saliency-Driven Supervision,\" presented at the Conference on Robot Learning, lead author Nitish Dashora, with Pulkit Agrawal and Max Simchowitz supervising, uses large vision-language models offline to decide which details in long video histories matter, then trains a small Workspace Model to compress past observations into latent vectors that keep that salient information. At run time a small policy acts on those vectors without calling a large model. The team reports that, in virtual and real tests on a robotic arm, the system put away cubes about 92 percent of the time, roughly 25 percentage points above the next-best approach, which used an agent to look up keyframes. The researchers note that the method still ingests long input sequences and suggest a recurrent version and robotics-specific vision-language models as next steps. The demonstration task was remembering where something went after it left view. Manufacturing has a harder version of that same problem: many quality-critical steps, such as a fastener seated under a cover plate, an adhesive bead closed inside a joint, or a layer buried by later layers in an additively built part, become physically impossible to inspect once the next step is done.",
+      "The proposal is a Workspace-style memory trained not on where objects are, but on what has become hidden and how likely it is to be wrong. Offline, large vision-language models and physics-based process simulations would label long recordings of assembly or build sequences with the moments that later become occluded and with the evidence that bears on their quality, such as bead continuity, tool approach angle, part seating, or a thermal signature in a melt pool camera. A small memory module would learn to compress those moments into a latent record, and a separate Bayesian head would turn that record into a calibrated probability that each buried step conforms to specification. Instead of a camera log that no one reviews, every finished part would leave the cell with a short, queryable account of its interior: which hidden steps were observed clearly, which were uncertain, and why. When uncertainty on a step crosses a threshold before it is covered, the robot would pause and take another look, which is cheap, rather than leaving the question for a costly CT scan or a teardown later. This connects directly to Viraj's work on autonomous quality intelligence and on physics-informed prognostics for additively manufactured rocket nozzles, where the defects that matter most are the ones that cannot be seen after the fact.",
+      "The concept could be tested on a bench assembly cell with deliberately seeded faults, for example under-seated inserts, gapped sealant beads, or missing washers, placed beneath parts installed later, with CT scanning or destructive sectioning as ground truth. The questions to measure are whether the memory flags the seeded faults that the final external inspection misses, whether its stated probabilities are calibrated against the ground truth, and whether its compute footprint is small enough to run in-line on the cell controller as the MIT work suggests for its own task. A second stage would move to layer-by-layer metal additive manufacturing, comparing the memory's per-layer risk record with porosity found by CT. If it works, hidden-step quality would stop being an act of trust in the process and become an auditable record produced by the same robot that did the work, which could reduce the need for full-volume scanning of every part. If it fails, it would show where saliency learned from video alone is not enough and where dedicated in-process sensing remains unavoidable."
+    ],
+    "questions": [
+      "Can saliency labels produced offline by vision-language models and process simulations capture the subtle visual and thermal cues that actually predict hidden defects, or do they mainly capture what is visually prominent?",
+      "How can a compressed latent memory be made to give calibrated defect probabilities rather than overconfident ones, especially for rare fault types that barely appear in training data?",
+      "What evidence would quality engineers and certifying authorities need before accepting a robot's own memory of a buried step as part of a part's inspection record?"
+    ],
+    "sources": [
+      [
+        "MIT News: A new form of memory helps robots learn complex skills",
+        "https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201"
+      ],
+      [
+        "arXiv: Workspace Models: Lightweight Robotic Memory via Saliency-Driven Supervision",
+        "https://arxiv.org/abs/2609.20820"
+      ]
+    ]
   }
 ]
