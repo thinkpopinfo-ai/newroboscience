@@ -520,37 +520,7 @@
 </channel></rss>`;
     const urls = [["/", posts[0].date], ["/about/", posts[0].date], ["/ideas/", [posts[0].date].concat(ideas.map(d => d.date)).sort().pop()], ["/live/", posts[0].date], ["/viraj-lab/", posts[0].date], ["/subscribe/", posts[0].date], ["/research/", posts[0].date]].concat(works.map(w => [`/research/${w.slug}/`, /^\d{4}-\d{2}-\d{2}$/.test(w.date) ? w.date : posts[0].date])).concat(posts.map(p => [p.url, p.date]));
     out["sitemap.xml"] = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(([u, d]) => `<url><loc>${SITE}${u}</loc><lastmod>${d}</lastmod></url>`).join("")}</urlset>`;
-    const llmLine = t => String(t || "").replace(/\s+/g, " ").trim();
-    out["llms.txt"] = [
-      `# ${BRAND}`,
-      "",
-      `> ${BRAND} (${SITE}) is the research site of ${AUTHOR}, a Research and Development Manager in New York, USA. It covers robotics, aerospace and biotechnology: plain-English research briefings every two days, open research concepts in the Ideas Lab twice a week, and ${AUTHOR}'s own papers in computational multiphysics, aerospace propulsion and reliability, biomedical engineering, humanoid-robot affect and intelligent manufacturing.`,
-      "",
-      `Canonical address: ${SITE}/ (the old address newroboscience.netlify.app permanently redirects here). Author ORCID: https://orcid.org/0009-0003-5123-7729. Posts credit the original researchers; ${AUTHOR} writes and curates them. Ideas Lab entries are proposals, not results.`,
-      "",
-      "## Main pages",
-      `- [Home](${SITE}/): latest research briefings across robotics, aerospace and biotech`,
-      `- [About ${AUTHOR}](${SITE}/about/): background, research focus and education`,
-      `- [Research](${SITE}/research/): ${AUTHOR}'s papers, each with a summary page and DOI link`,
-      `- [Ideas Lab](${SITE}/ideas/): open research concepts with open questions, open to collaboration`,
-      `- [Live Research Radar](${SITE}/live/): live view of new science`,
-      `- [Newsletter](${SITE}/subscribe/): free twice-weekly email`,
-      "",
-      `## Research by ${AUTHOR}`,
-      ...works.map(w => `- [${llmLine(w.title)}](${SITE}/research/${w.slug}/)${w.doi ? `: DOI https://doi.org/${w.doi}` : ""}`),
-      "",
-      "## Ideas Lab (newest first)",
-      ...ideas.slice(0, 20).map(d => `- [${llmLine(d.title)}](${SITE}/ideas/#${d.slug}): ${llmLine(d.summary)}`),
-      "",
-      "## Research briefings (newest first)",
-      ...posts.slice(0, 40).map(p => `- [${llmLine(p.title)}](${SITE}${p.url}): ${llmLine(p.dek)}`),
-      "",
-      "## Optional",
-      `- [RSS feed](${SITE}/feed.xml)`,
-      `- [Sitemap](${SITE}/sitemap.xml)`,
-      ""
-    ].join("\n");
-    out["robots.txt"] = `User-agent: *\nAllow: /\nDisallow: /_source/\nSitemap: ${SITE}/sitemap.xml\n# LLM-readable site guide: ${SITE}/llms.txt\n`;
+    out["robots.txt"] = `User-agent: *\nAllow: /\nDisallow: /_source/\nSitemap: ${SITE}/sitemap.xml\n`;
     out["404.html"] = head(`Signal lost | ${BRAND}`, "Page not found.", "/404") + `<main id="main" class="wrap-narrow about"><p class="kicker">Error 404</p><h1>Signal lost</h1><p class="post-dek">That page drifted out of range.</p><a class="btn" href="/">Return to the observatory</a></main>` + foot(year);
     // Utility pages (thank-you, unsubscribe, 404) add nothing to search: keep them out of Google's index
     for (const k of ["subscribed/index.html", "unsubscribe/index.html", "unsubscribed/index.html", "404.html"]) {
