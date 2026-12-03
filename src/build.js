@@ -520,6 +520,7 @@
 </channel></rss>`;
     const urls = [["/", posts[0].date], ["/about/", posts[0].date], ["/ideas/", [posts[0].date].concat(ideas.map(d => d.date)).sort().pop()], ["/live/", posts[0].date], ["/viraj-lab/", posts[0].date], ["/subscribe/", posts[0].date], ["/research/", posts[0].date]].concat(works.map(w => [`/research/${w.slug}/`, /^\d{4}-\d{2}-\d{2}$/.test(w.date) ? w.date : posts[0].date])).concat(posts.map(p => [p.url, p.date]));
     out["sitemap.xml"] = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(([u, d]) => `<url><loc>${SITE}${u}</loc><lastmod>${d}</lastmod></url>`).join("")}</urlset>`;
+    out["5b49c399cb50cf75300218faee9e185b.txt"] = "5b49c399cb50cf75300218faee9e185b"; // IndexNow key (Bing, Yandex, Seznam)
     out["robots.txt"] = `User-agent: *\nAllow: /\nDisallow: /_source/\nSitemap: ${SITE}/sitemap.xml\n`;
     out["404.html"] = head(`Signal lost | ${BRAND}`, "Page not found.", "/404") + `<main id="main" class="wrap-narrow about"><p class="kicker">Error 404</p><h1>Signal lost</h1><p class="post-dek">That page drifted out of range.</p><a class="btn" href="/">Return to the observatory</a></main>` + foot(year);
     // Utility pages (thank-you, unsubscribe, 404) add nothing to search: keep them out of Google's index
