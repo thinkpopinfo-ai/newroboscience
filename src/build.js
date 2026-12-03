@@ -73,6 +73,13 @@
   }
 
   let ASSET_V = "1";
+  // Keep <title> within ~70 characters (Bing flags longer ones); og:title keeps the full text
+  function fitTitle(t) {
+    if (t.length <= 70) return t;
+    const base = t.split(" | ")[0];
+    if (base.length <= 70) return base;
+    return base.slice(0, 68).replace(/[\s,:;–-]+\S*$/, "") + "…";
+  }
   function head(title, desc, path, extraLd, ogType = "website", ogImage, extraHead = "") {
     const url = SITE + path;
     if (desc.length > 158) { desc = desc.slice(0, 155).replace(/\s+\S*$/, "") + "…"; }
@@ -88,7 +95,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="sJZBIUXRuYw5B9NfWr0sqYLYEgLSaDkHnseAfYERJiU">
 <meta name="google-site-verification" content="aAx_V0ukO6pmtKq9Jmc_pFkkkq-ecz4CJ6ffCnDBWhk">
-<title>${esc(title)}</title>
+<title>${esc(fitTitle(title))}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="author" content="${AUTHOR}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -160,7 +167,7 @@
 
   const art = (p, w, h) => p.image
     ? `<img src="${esc(p.image.url)}" alt="${esc(p.image.alt || p.title)}" loading="lazy">`
-    : `<img src="/covers/${p.slug}${w ? "-wide" : ""}.svg" alt="" loading="lazy" width="${w || 800}" height="${h || 450}">`;
+    : `<img src="/covers/${p.slug}${w ? "-wide" : ""}.svg" alt="Cover art for ${esc(p.title)}" loading="lazy" width="${w || 800}" height="${h || 450}">`;
 
   function card(p, big) {
     const f = FIELDS[p.field];
@@ -186,7 +193,7 @@
       <span class="field-count">${String(counts[k]).padStart(2, "0")} transmissions</span></button>`).join("");
     const tick = posts.slice(0, 12);
     const desc = `${BRAND} by ${AUTHOR}: research briefings on robotics, aerospace and biotech every two days, explained clearly and credited to the scientists behind them.`;
-    return head(`${BRAND} by ${AUTHOR} | Robotics, Aerospace & Biotech Research`, desc, "/") + `
+    return head(`${BRAND} by ${AUTHOR} | Robotics, Aerospace & Biotech`, desc, "/") + `
 <main id="main">
 <section class="hero">
   <canvas id="orbits" aria-hidden="true"></canvas>
