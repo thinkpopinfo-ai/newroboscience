@@ -484,5 +484,33 @@
         "https://arxiv.org/abs/2609.20820"
       ]
     ]
+  },
+  {
+    "slug": "letting-a-hybrid-jet-core-use-its-motor-to-check-its-own-health",
+    "date": "2026-12-07",
+    "field": "aerospace",
+    "title": "Letting a Hybrid Jet Core Use Its Motor to Check Its Own Health",
+    "summary": "NASA's HyTEC work predicts a hybrid engine core burning about 6% less fuel. Small electric pulses from the core's own electric hardware could track whether that saving survives years of hot, hard service.",
+    "post": "nasa-hytec-hybrid-jet-engine-core-phase-1-complete",
+    "concept": [
+      "On December 3, 2026, NASA reported that its Hybrid Thermally Efficient Core project, HyTEC, led from Glenn Research Center with Pratt & Whitney and GE Aerospace, had met its first-phase goals. The project aims to make the core of a future single-aisle airliner engine smaller and more efficient, and to build hybrid-electric components into that core so electric power becomes part of how it runs. According to NASA, a simulation built on component test data predicted that an engine using the new technologies would burn 6.23% less fuel than current systems, against a project target of 5% to 10%. Earlier NASA updates described testing ceramic matrix composites and protective coatings at surface temperatures around 3,000 degrees Fahrenheit, because a smaller core has to run hotter and under more stress. The work now continues as the Subsonic Vehicle Technologies project, which plans to test an integrated hybrid-electric core. That prediction describes a new engine. A smaller, hotter core also gives less margin as coatings wear and internal clearances open up over thousands of flights, so a practical open question is how much of the predicted saving an engine keeps across its service life, and how an operator would know.",
+      "The proposal is to let the electric hardware inside a hybrid core double as a built-in test instrument. If, as in many hybrid-electric engine concepts, an electric machine is coupled to one of the engine's rotating spools, it can apply small, precisely known torque pulses during steady flight, far too small to matter to the aircraft, and record how spool speed, pressures and gas-path temperatures respond. A healthy core and a degraded one should answer those pulses differently: wider blade tip clearances, eroded coatings or fouled compressor surfaces change how the machine stores and converts energy. A physics-informed model of the core, with Bayesian calibration, would turn each set of responses into an updated estimate of component efficiencies and hot-section condition, with stated uncertainty, and translate that into the quantity airlines care about: how much fuel advantage the engine still has, and when restoring it through maintenance would pay off. Today, engine health is mostly read passively from whatever the engine happens to be doing. Active, repeatable excitation from hardware that is already on board could make small changes visible earlier and with less ambiguity. This draws on Viraj's work in physics-informed prognostics, Bayesian uncertainty quantification and thermal protection for propulsion systems.",
+      "The idea could be developed first in simulation, using a published or generic core performance model with injected degradation, to find which pulse shapes, operating points and sensor sets best separate one fault from another, and whether faults that look alike in passive data become distinguishable under active excitation. The next step would be a rig test where degradation is introduced deliberately and measured directly, for example by changing tip clearance with shims, to check whether the inferred health state and its error bars match the known truth. A ground core demonstration of the kind NASA plans for its second phase would be the natural place for a later trial, if the hardware and test program allowed it. If it works, a hybrid core would come with its own way of confirming that its efficiency gain holds in service, which would strengthen the case for the technology and let maintenance be scheduled on measured condition rather than fixed intervals. If it does not, the results would still show which kinds of hot-section damage remain invisible to the core's own sensors."
+    ],
+    "questions": [
+      "How small can an electric torque pulse be while still producing a response that rises clearly above normal flight noise in spool speed and gas-path measurements?",
+      "Can active excitation separate faults that look nearly identical in passive engine data, such as compressor fouling versus turbine tip clearance growth, and under which operating conditions?",
+      "Would using the core's electric machine as a test instrument add any wear, thermal load or control risk that certification authorities and engine makers would need to rule out first?"
+    ],
+    "sources": [
+      [
+        "NASA: First Portion of NASA Hybrid Jet Engine Project Yields Successes",
+        "https://www.nasa.gov/general/first-portion-nasa-hybrid-jet-engine-project/"
+      ],
+      [
+        "NASA: Updates From NASA's HyTEC Engine Core Project Show Progress",
+        "https://www.nasa.gov/aeronautics/updates-from-nasas-hytec-engine-core-project-show-progress"
+      ]
+    ]
   }
 ]
