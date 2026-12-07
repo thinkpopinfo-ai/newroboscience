@@ -1,0 +1,47 @@
+{
+  "_about": "Plain-English notes shown on each /research/<slug>/ page above the published abstract. Keyed by DOI (lower case, no https://doi.org/), or by the exact title for works without a DOI. Original wording here keeps each page distinct from the publisher's copy of the abstract, so Google indexes the page instead of treating it as a duplicate.",
+  "10.21203/rs.3.rs-11434494/v1": {
+    "summary": "Robots that work with people need to read how those people feel, but most systems react to every flicker of a single sensor and throw away how sure they are. This study treats a robot's reading of human emotion as an estimation problem: it blends face, voice and body signals over two timescales, quick emotion and slower mood, and lets the robot show only as much expression as its confidence allows.",
+    "why": "In 200 simulated trials the blended estimate tracked emotion far more accurately than face-only or simple averaging approaches, and confidence-weighted expressions cut jittery or wrong-signed robot reactions sharply. It gives care, education and space-mission robots a testable baseline for emotionally aware behaviour, ready to be checked against recorded human data."
+  },
+  "10.21203/rs.3.rs-11332943/v1": {
+    "summary": "A reusable heavy-lift rocket has to survive four hard problems at once: violent combustion inside its engines, repeated reentry heating, the loads of being caught by a tower on landing, and keeping super-cold propellant from boiling away in space. This paper builds a compact physics model for each one, from nozzle shape and heat-shield tile temperatures to boil-off and catch-arm loads.",
+    "why": "Each model runs in seconds, so engineers can explore design changes before committing to expensive high-fidelity simulation and hardware tests. The paper also lays out the follow-on simulation and test campaign needed to turn these early results into flight-ready designs."
+  },
+  "10.21203/rs.3.rs-11269947/v1": {
+    "summary": "3D-printed copper rocket nozzles have tiny cooling channels that can hide manufacturing flaws, and those flaws shorten how many firings the part survives. This study asks whether the two numbers an engine already measures on every firing, coolant temperature rise and pressure drop, are enough to spot a weak part before it fails, using a physics-based digital twin of the channel wall.",
+    "why": "The twin flags out-of-spec parts reliably after only three firings and keeps honest uncertainty when the manufacturing process drifts, where data-only models lose calibration. It also shows clearly what those sensors cannot see, such as porosity, and how adding a CT scan closes that gap: practical guidance for teams flying printed engine hardware."
+  },
+  "10.21203/rs.3.rs-9467279/v1": {
+    "summary": "Quality systems in manufacturing still run largely on documents written after the fact. Autonomous Quality Intelligence (AQI) is a framework that connects design-control records to live production data through AI and digital twins, so documentation, verification and risk scoring update themselves as the product and the line change.",
+    "why": "In a transit-infrastructure manufacturing case study, AQI was linked to fewer design-related nonconformances, a higher first-pass verification rate and lower quality costs. The framework is designed to fit the standards already used in medical devices, aerospace and automotive manufacturing."
+  },
+  "10.2139/ssrn.7683626": {
+    "summary": "Normal pressure hydrocephalus causes walking, memory and bladder problems in older adults, yet the mechanics of how fluid and brain tissue interact in the condition are still poorly understood. This review maps the eight biggest open engineering questions, from how ageing brain tissue behaves to why shunts overdrain or block, and works through four small computational examples.",
+    "why": "Better mechanical models could make diagnosis and shunt treatment more predictable. The paper sets out where current models fall short and what simulation and measurement work would close the gap. It is a research review, not medical advice."
+  },
+  "10.2139/ssrn.7655918": {
+    "summary": "The newest AI chips put out well over a kilowatt of heat each, close to what liquid cold plates can remove. This study builds an open, verified model of a copper cold plate and finds where the real limit lies and how much careful fin and channel design can push it.",
+    "why": "Optimising the design nearly halved the hot-spot thermal resistance, and the limit turns out to be set mainly by how concentrated the heat is rather than by pump pressure. A free browser calculator using the same model lets data-centre and chip-cooling engineers check their own designs."
+  },
+  "10.2139/ssrn.7750939": {
+    "summary": "The small Luer connectors on syringes and IV lines can fail two opposite ways: too loose and they leak, too tight and the plastic hub cracks when it meets disinfectants or drugs. This paper derives a single design window that balances both risks, checked with finite-element modelling and large Monte Carlo simulations.",
+    "why": "It shows that controlling assembly force alone, or screening taper shape alone, cannot make the connector safe on both counts, and identifies a combination of torque-limited assembly, wall thickness and a contact-band limit that cuts predicted crack and leak risk dramatically. That is direct guidance for medical-device designers and manufacturers."
+  },
+  "10.5281/zenodo.19597240": {
+    "summary": "This paper looks at polymer composites that can sense damage as it happens and repair it on their own, and at how that ability could be built into smart manufacturing so parts flag and fix small defects before they grow.",
+    "why": "Self-healing materials could extend the working life of parts, reduce scrap and downtime, and make production lines more resilient: goals shared by aerospace, automotive and consumer manufacturing."
+  },
+  "10.20944/preprints202610.2207.v1": {
+    "summary": "Rocket engine nozzles are now 3D printed as single parts, but their design is usually checked one physics at a time: heat, strength or the printing process. This paper reviews the state of the art and proposes one connected workflow that optimises shape, cooling, fatigue strength and printing stresses together.",
+    "why": "A single traceable workflow could cut design iterations and catch problems that only appear when heat, stress and manufacturing interact. The paper defines the full simulation chain and a validation plan for hot-fire testing."
+  },
+  "10.5281/zenodo.19502369": {
+    "summary": "This study uses brain-wave data from 247 people to look at how quickly meditation changes brain state, and finds a tipping point at about seven minutes of focused attention. It then proposes a short protocol that uses low-cost consumer EEG headsets and real-time feedback to help beginners reach that state.",
+    "why": "If even new meditators can reach measurable calm and focus in minutes, wearable feedback could make meditation easier to adopt for mental well-being and workplace performance, and inform the design of future brain-responsive devices."
+  },
+  "Fluid-Structure Interaction Analysis of the Risk of Subdural Hematoma Associated with Ventriculoperitoneal Shunt Placement to Mitigate Normal Pressure Hydrocephalus": {
+    "summary": "This thesis research models the human brain as an engineering system. Using fluid-structure interaction and poroelastic brain mechanics, it studies how cerebrospinal fluid, brain tissue and shunt hydrodynamics interact in normal pressure hydrocephalus, and how the placement of a ventriculoperitoneal shunt affects the risk of a subdural hematoma, a bleed between the brain and the skull.",
+    "why": "Shunts relieve hydrocephalus, but draining fluid too quickly can pull the brain away from the skull and tear small veins. Understanding those mechanics helps clinicians choose safer shunt settings and placements for patients. This is engineering research, not medical advice."
+  }
+}

@@ -353,7 +353,7 @@
   /* Research: profile.json (hand-curated titles + areas) merged with content/research.json
      (written weekly from ORCID by scripts/orcid_sync.py). Matched by DOI; works found only on
      ORCID are added. Each work gets /research/<slug>/ with Google Scholar citation tags. */
-  function researchWorks(prof, synced) {
+  function researchWorks(prof, synced, notes) {
     const norm = d => String(d || "").toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, "");
     const byDoi = new Map((synced || []).filter(s => s.doi).map(s => [norm(s.doi), s]));
     const used = new Set(), slugs = new Set();
@@ -372,7 +372,8 @@
       if (works.some(w => key(w.title) === key(s.title))) continue;
       works.push(merge({ title: s.title, area: (s.audiences && s.audiences[0]) || "Research", doi: norm(s.doi) }, s));
     }
-    return works.map(w => ({ ...w, slug: slugOf(w.title) }));
+    notes = notes || {};
+    return works.map(w => ({ ...w, slug: slugOf(w.title), notes: (w.doi && notes[w.doi]) || notes[w.title] || null }));
   }
 
   function renderResearch(works, year) {
@@ -403,12 +404,13 @@
         ...(w.venue ? { publisher: { "@type": "Organization", name: w.venue } } : {}),
         ...(w.doi ? { identifier: { "@type": "PropertyValue", propertyID: "DOI", value: w.doi }, sameAs: doiUrl(w.doi) } : {}) };
       const cite = `${w.authors.join(", ")} (${w.date ? w.date.slice(0, 4) : "n.d."}). ${w.title}. ${w.venue ? w.venue + ". " : ""}${w.doi ? doiUrl(w.doi) : ""}`;
-      out[`research/${w.slug}/index.html`] = head(`${w.title} | ${AUTHOR}`, w.abstract || `${w.area} research by ${AUTHOR}.`, path, art, "article", undefined, "\n" + meta.join("\n")) + `
+      out[`research/${w.slug}/index.html`] = head(`${w.title} | ${AUTHOR}`, (w.notes && w.notes.summary) || w.abstract || `${w.area} research by ${AUTHOR}.`, path, art, "article", undefined, "\n" + meta.join("\n")) + `
 <main id="main" class="wrap-narrow about">
   <p class="kicker"><a href="/research/">Research</a> · ${esc(w.area)}</p>
   <h1>${esc(w.title)}</h1>
   <p class="role">${esc(w.authors.join(", "))}${w.venue ? ` · ${esc(w.venue)}` : ""}${w.date ? ` · ${esc(w.date.slice(0, 4))}` : ""}</p>
-  ${w.abstract ? `<div class="prose"><h2>Abstract</h2><p>${esc(w.abstract)}</p></div>` : `<p class="post-dek">${esc(w.area)} research by ${AUTHOR}.${w.doi ? " The full paper is available at the DOI below." : " A completed study; contact the author for the full text."}</p>`}
+  ${w.notes ? `<div class="prose"><h2>In plain English</h2><p>${esc(w.notes.summary)}</p><h2>Why it matters</h2><p>${esc(w.notes.why)}</p></div>` : ""}
+  ${w.abstract ? `<div class="prose"><h2>Abstract${w.venue ? ` <small>(as published in ${esc(w.venue)})</small>` : ""}</h2><p>${esc(w.abstract.replace(/^Abstract\s+/, ""))}</p></div>` : w.notes ? "" : `<p class="post-dek">${esc(w.area)} research by ${AUTHOR}.${w.doi ? " The full paper is available at the DOI below." : " A completed study; contact the author for the full text."}</p>`}
   ${w.audiences.length ? `<p class="meta">${w.audiences.map(a => `<span class="pill" style="--c:var(--cyan)">${esc(a)}</span>`).join(" ")}</p>` : ""}
   <div class="hero-cta">${w.doi ? `<a class="btn" href="${doiUrl(w.doi)}" target="_blank" rel="noopener">Read the full paper</a>` : ""}<a class="btn ghost" href="mailto:${EMAIL}?subject=${encodeURIComponent("Research: " + w.title.slice(0, 80))}">Discuss with Viraj</a></div>
   <div class="contact-block"><ul class="contact">
@@ -416,6 +418,7 @@
     <li><span>ORCID</span><a href="${ORCID}" rel="noopener" target="_blank">${ORCID.replace("https://orcid.org/", "")}</a></li>
     <li><span>Cite</span>${esc(cite)}</li>
   </ul></div>
+  <div class="prose"><h2>More research by ${AUTHOR}</h2><ul>${works.filter(o => o !== w).sort((a, b) => (b.area === w.area) - (a.area === w.area)).slice(0, 4).map(o => `<li><a href="/research/${o.slug}/">${esc(o.title)}</a></li>`).join("")}</ul><p><a href="/research/">All research</a> · <a href="/about/">About ${AUTHOR}</a></p></div>
 </main>` + foot(year);
     }
     return out;
@@ -450,7 +453,7 @@
 </main>` + foot(year);
   }
 
-  function renderLive(year) {
+  function renderLive(posts, year) {
     return head(`Live Research Radar | ${BRAND} by ${AUTHOR}`, "A live feed of research papers published around the world in the past two weeks in robotics, aerospace and biotech, refreshed automatically every time you visit.", "/live/") + `
 <main id="main" class="wrap live-page">
   <p class="kicker">Live Research Radar</p>
@@ -459,6 +462,19 @@
   <div class="tabs" role="tablist">${Object.entries(FIELDS).map(([k, v], i) => `<button role="tab" class="tab${i ? "" : " on"}" data-radar="${k}" style="--c:${v.color}">${v.glyph} ${v.name}</button>`).join("")}</div>
   <div id="radar" class="radar" aria-live="polite"><p class="radar-msg">Scanning the world's research…</p></div>
   <p class="radar-credit">Data: <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a>, an open catalogue of scholarly works. Listings link to the original publishers.</p>
+  <section class="prose">
+    <h2>How the radar works</h2>
+    <p>Each time the page loads, it asks OpenAlex for papers published in the past two weeks that match one of three fields, then sorts them newest first. Nothing is cached, so the list you see is the current state of open research, not a snapshot. Titles link straight to the publisher or preprint server, so you always read the paper from its source.</p>
+    <ul>
+      <li><strong>${FIELDS.robotics.glyph} Robotics:</strong> humanoids, soft robots, drones, robot learning and the control and perception methods behind them.</li>
+      <li><strong>${FIELDS.aerospace.glyph} Aerospace:</strong> rocket propulsion, reentry and heat shields, spacecraft, planetary science and new aircraft.</li>
+      <li><strong>${FIELDS.biotech.glyph} Biotech:</strong> gene editing, RNA and cell therapies, synthetic biology and new medicines.</li>
+    </ul>
+    <p>The radar shows what was just published; the explainers below show what it means. Each ${BRAND} transmission takes one result and explains it in plain English, with every source linked.</p>
+    <h2>Latest explainers from ${BRAND}</h2>
+    <ul>${posts.slice(0, 8).map(p => `<li><a href="${p.url}">${esc(p.title)}</a> <span class="meta">${FIELDS[p.field].name} · <time datetime="${p.date}">${fmtDate(p.date)}</time></span></li>`).join("")}</ul>
+    <p>Looking for open problems to work on? Browse the <a href="/ideas/">Ideas Lab</a>, or read ${AUTHOR}'s <a href="/research/">own research</a>.</p>
+  </section>
 </main>` + foot(year);
   }
 
@@ -507,12 +523,12 @@
     const year = posts[0].date.slice(0, 4);
     const out = {};
     const ideas = (assets.ideas || []).map((d, i) => [d, i]).sort((a, b) => (b[0].date || "").localeCompare(a[0].date || "") || b[1] - a[1]).map(x => x[0]);
-    const works = researchWorks(assets.profile, assets.research), prof = { ...assets.profile, research: works };
+    const works = researchWorks(assets.profile, assets.research, assets.researchNotes), prof = { ...assets.profile, research: works };
     Object.assign(out, renderResearch(works, year));
     out["index.html"] = renderIndex(posts, ideas, year);
     out["about/index.html"] = renderAbout(posts, ideas, prof, year);
     out["ideas/index.html"] = renderIdeas(ideas, year);
-    out["live/index.html"] = renderLive(year);
+    out["live/index.html"] = renderLive(posts, year);
     Object.assign(out, renderSubPages(year));
     for (const p of posts) {
       out[`posts/${p.slug}/index.html`] = renderPost(p, posts, year);
@@ -539,7 +555,7 @@
     out["_redirects"] = `https://newroboscience.netlify.app/* https://newroboscience.com/:splat 301!\nhttp://newroboscience.netlify.app/* https://newroboscience.com/:splat 301!\n`;
     out["assets/style.css"] = assets.style;
     out["assets/app.js"] = assets.app;
-    if (assets.virajLab) out["viraj-lab/index.html"] = assets.virajLab;
+    if (assets.virajLab) out["viraj-lab/index.html"] = assets.virajLab.includes('rel="canonical"') ? assets.virajLab : assets.virajLab.replace(/(<meta name="viewport"[^>]*>)/, `$1<meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="${SITE}/viraj-lab/"><meta property="og:url" content="${SITE}/viraj-lab/"><meta property="og:type" content="website"><meta property="og:site_name" content="${BRAND}"><link rel="icon" href="/favicon.svg" type="image/svg+xml">`);
     out["_source/posts.json"] = JSON.stringify(stored, null, 1);
     return out;
   }
@@ -552,7 +568,7 @@
     const fs = require("fs"), path = require("path"), here = __dirname;
     const [postsPath = path.join(here, "../content/posts.json"), outDir = path.join(here, "../dist")] = process.argv.slice(2);
     const files = build(JSON.parse(fs.readFileSync(postsPath, "utf8")), {
-      style: fs.readFileSync(path.join(here, "style.css"), "utf8"), app: fs.readFileSync(path.join(here, "app.js"), "utf8"), profile: JSON.parse(fs.readFileSync(path.join(here, "../content/profile.json"), "utf8")), ideas: JSON.parse(fs.readFileSync(path.join(here, "../content/ideas.json"), "utf8")), research: fs.existsSync(path.join(here, "../content/research.json")) ? JSON.parse(fs.readFileSync(path.join(here, "../content/research.json"), "utf8")) : [], virajLab: fs.readFileSync(path.join(here, "viraj-lab.html"), "utf8"),
+      style: fs.readFileSync(path.join(here, "style.css"), "utf8"), app: fs.readFileSync(path.join(here, "app.js"), "utf8"), profile: JSON.parse(fs.readFileSync(path.join(here, "../content/profile.json"), "utf8")), ideas: JSON.parse(fs.readFileSync(path.join(here, "../content/ideas.json"), "utf8")), researchNotes: fs.existsSync(path.join(here, "../content/research-notes.json")) ? JSON.parse(fs.readFileSync(path.join(here, "../content/research-notes.json"), "utf8")) : {}, research: fs.existsSync(path.join(here, "../content/research.json")) ? JSON.parse(fs.readFileSync(path.join(here, "../content/research.json"), "utf8")) : [], virajLab: fs.readFileSync(path.join(here, "viraj-lab.html"), "utf8"),
     });
     fs.rmSync(outDir, { recursive: true, force: true });
     for (const [rel, txt] of Object.entries(files)) { const p = path.join(outDir, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, txt); }
