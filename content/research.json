@@ -86,6 +86,43 @@
   ]
  },
  {
+  "title": "Physics-Informed Prognostics of Fatigue Failure in Additively Manufactured Rocket-Nozzle Cooling Channels: Sparse-Sensor Observability, Bayesian Calibration, and Uncertainty Quantification",
+  "doi": "10.2139/ssrn.7750798",
+  "date": "2026",
+  "type": "preprint",
+  "venue": "Elsevier BV",
+  "authors": [
+   "Viraj Gajera"
+  ],
+  "url": "https://doi.org/10.2139/ssrn.7750798",
+  "abstract": "Laser powder bed fusion (L-PBF) allows copper-alloy regeneratively cooled thrust chambers with complex internal channels, but it also introduces wall-thickness deviation, internal roughness and porosity that shorten thermomechanical fatigue life. Whether flight-like instrumentation can reveal these defects before failure has not been quantified. We formulate a physics-informed Bayesian digital twin that infers the manufacturing state of a nozzle-throat channel wall from two per-firing measurements, coolant temperature rise and pressure drop, and propagates that state through a low-cycle-fatigue and ratchet-thinning model to a posterior distribution of firings to failure. The twin is evaluated in silico against a higher-fidelity generator (2-D finite-volume conduction with grid-converged error of 0.02%) on three 300-part fleets: in-distribution, a rougher process and a porous powder lot. It is benchmarked against Gaussian-process and quantile-gradient-boosting regressors trained on 300 run-to-failure parts. Under in-distribution conditions all sensor-based methods reduce the continuous ranked probability score (CRPS) of log10 life from 0.086 to 0.075-0.077 dex and identify out-of-specification parts with ROC AUC 0.94 after three firings. Yet they recover only about one-third of the gap to an oracle that knows every defect. Local thinning and porosity are unobservable from these sensors. When roughness shifts outside the training range, the twin keeps calibrated 90% intervals (coverage 0.91), whereas the regressors degrade (CRPS +0.017 to +0.025 dex, 95% bootstrap intervals excluding zero). For a porous lot every method fails (coverage ≤0.48) unless a CT pore measurement is added, which restores twin coverage to 0.88. A model-discrepancy term is required for calibrated parameter posteriors. Results are simulation-based and await validation with hot-fire data.",
+  "audiences": [
+   "Launch-vehicle propulsion",
+   "SpaceX",
+   "Blue Origin",
+   "Relativity Space",
+   "NASA Marshall",
+   "Additive manufacturing for space",
+   "Prognostics and health management",
+   "NASA Glenn",
+   "L3Harris Aerojet Rocketdyne",
+   "Rocket Lab"
+  ]
+ },
+ {
+  "title": "Opportunity-Separated Quality Engineering under ISO 9001:2026: A Mechanical-Engineering Quality-to-Income Transfer Function Linking Process Capability, Quality Culture, Change Management and Clause 6.1.3 Opportunities to Operating Income",
+  "doi": "10.2139/ssrn.7751098",
+  "date": "2026",
+  "type": "preprint",
+  "venue": "Elsevier BV",
+  "authors": [
+   "Viraj Gajera"
+  ],
+  "url": "https://doi.org/10.2139/ssrn.7751098",
+  "abstract": ", keeps the structure of the 2015 edition but adds explicit requirements for quality culture and ethical behaviour, strengthens management of change, and separates the treatment of risks (6.1.2) from opportunities (6.1.3). Most organisations still run their quality management systems as cost-avoidance programmes, so the new opportunity clause is the least understood route to higher income. This paper, written from a mechanical-engineering perspective, builds a Quality-to-Income Transfer Function (QITF). The QITF maps four revision-driven levers onto process physics and then onto annual operating income: process capability (Cpk), detection effectiveness driven by quality culture, change-failure rate, and opportunity conversion. The physics covers multicharacteristic defect rate, rework and scrap, capacity consumption, escapes, customer churn and change excursions. Four hypothetical archetypes are analysed: precision machining, medical disposables, automotive tier-2 and a fuel-system construction contractor. Their parameters were set so that baseline cost of quality falls inside published performance bands (2.3-16.5 % of sales). Constrained optimisation, a 2 5 factorial study, one-at-a-time sensitivity and 20,000-sample Monte Carlo simulation show three results. First, under the stated assumptions, capability investment returns 3.7-12.8 % of sales where Cpk is below 1.33. Second, an explicit opportunity lever adds a further 1.1-3.0 percentage points, and it is the only lever that pays for a firm already capable. Third, the opportunity increment is governed almost entirely by untapped demand and capacity headroom, not by defect rate. The QITF gives any industry a clause-traceable, engineeringquantified business case for the transition.",
+  "audiences": []
+ },
+ {
   "title": "Multiscale Biomechanics of Idiopathic Normal Pressure Hydrocephalus: Poroelastic Brain Mechanics, Cerebrospinal Fluid Structure Interaction and Shunt Hydrodynamics",
   "doi": "10.2139/ssrn.7683626",
   "date": "2026",
@@ -97,6 +134,32 @@
   "url": "https://doi.org/10.2139/ssrn.7683626",
   "abstract": "Idiopathic normal pressure hydrocephalus (iNPH) is clinically defined by gait, cognitive and urinary dysfunction with ventriculomegaly, but its mechanical basis is poorly resolved [1, 2]. This paper is a critical review of the biomechanical challenges that limit understanding, diagnosis and treatment of iNPH, supplemented by four computational case studies. Drawing on recent peer-reviewed literature retrieved from PubMed, eight challenges are identified: (B1) constitutive characterisation of ageing brain tissue; (B2) whether ventricular expansion produces injurious white-matter strain [3, 4]; (B3) pulsatility, windkessel behaviour and compliance [5]; (B4) multiphysics coupling and its validation [6, 7]; (B5) inconsistent in vivo measurement of mechanical properties by MR elastography [8, 9]; (B6) shunt mechanics, including overdrainage, catheter obstruction and airlock [10, 11, 12]; (B7) uncertainty in patient-specific digital-twin modelling; and (B8) the missing link between mechanics and clearance biology [13, 14]. Four illustrative numerical models were computed by the author in Python/SciPy: Womersley flow in an aqueduct-scale tube (α = 4.4), a Marmarou-type infusion-test model, an axisymmetric elastic model of ventricular expansion verified by an independent finite-element convergence study, and a hydrostatic shunt-siphoning model. These use generic parameters, are not patient data and are not ANSYS solver output; an ANSYS execution plan is provided. Eight author-supplied preprints are cited as non-peer-reviewed methodological precedents. The paper offers no medical advice.",
   "audiences": [
+   "Human spaceflight health",
+   "NASA Human Research Program"
+  ]
+ },
+ {
+  "title": "Design Optimization and Multiphysics Analysis of Additively Manufactured Rocket Nozzles using Advanced Computational Engineering",
+  "doi": "10.2139/ssrn.7750941",
+  "date": "2026",
+  "type": "preprint",
+  "venue": "Elsevier BV",
+  "authors": [
+   "Viraj Gajera"
+  ],
+  "url": "https://doi.org/10.2139/ssrn.7750941",
+  "abstract": "Metal additive manufacturing (AM) has become an established route for fabricating regeneratively cooled rocket engine combustion chambers and nozzles, replacing multi-part brazed or machined assemblies with fewer, topologically integrated components. NASA, industry, and university teams have demonstrated laser powder bed fusion (LPBF) and directed energy deposition (DED) nozzle liners in Inconel 625, Inconel 718, GRCop-84, and GRCop-42, several of which have completed hot-fire testing. Despite this progress, the published literature contains a persistent gap: design methodologies for AM nozzles are typically developed and validated for a single physics domain (thermal, structural, or manufacturing-process) in isolation, and closedloop, simulation-driven optimization that couples topology optimization, conjugate heat transfer, structural fatigue, and AM process-induced residual stress within one traceable workflow is rarely reported for a specific nozzle design. This paper reviews the state of the art in AM rocket nozzle design, materials, and cooling architectures, identifies this integration gap, and proposes an original, technically justified multiphysics design and optimization framework intended for future implementation and hot-fire validation. The paper defines the complete computational workflow CAD parameterization, topology optimization, ANSYS Mechanical/Fluent conjugate heat transfer and structural analysis, Impetus AFEA explicit-dynamics thermal shock assessment, and MATLAB-based multi-objective optimization together with the governing equations, mesh and boundarycondition strategy, and a validation plan referenced against published benchmark data.",
+  "audiences": [
+   "Launch-vehicle propulsion",
+   "SpaceX",
+   "Blue Origin",
+   "Relativity Space",
+   "NASA Marshall",
+   "Additive manufacturing for space",
+   "Prognostics and health management",
+   "NASA Glenn",
+   "L3Harris Aerojet Rocketdyne",
+   "Rocket Lab",
    "Human spaceflight health",
    "NASA Human Research Program"
   ]
@@ -115,6 +178,23 @@
   "audiences": [
    "Spacecraft thermal control",
    "NASA Goddard"
+  ]
+ },
+ {
+  "title": "Autonomous Quality Intelligence (AQI) Framework: Integrating Generative AI, Digital Twins, and Real-Time Compliance Orchestration into Design Control Processes for Next-generation Quality Management Systems",
+  "doi": "10.2139/ssrn.7751158",
+  "date": "2026",
+  "type": "preprint",
+  "venue": "Elsevier BV",
+  "authors": [
+   "Viraj Gajera"
+  ],
+  "url": "https://doi.org/10.2139/ssrn.7751158",
+  "abstract": "Quality management systems in modern manufacturing are at a critical inflection point. Traditional Design Control frameworks including Design Development Plans (DDP), Design History Files (DHF), Verification and Validation (V&amp;V), Design Inputs and Outputs, and Design Control Plans (DCP) are largely document-centric, reactive, and siloed from real-time production intelligence. While ISO 9001:2015 and regulatory standards such as FDA 21 CFR Part 820 provide robust compliance architectures, their implementation remains labor-intensive, error-prone, and disconnected from emerging digital manufacturing ecosystems. This paper introduces the Autonomous Quality Intelligence (AQI) Framework, a novel, first-of-its-kind architecture that unifies Generative Artificial Intelligence (GenAI), Industrial Digital Twin (IDT) technology, and real-time compliance orchestration engines into a single, self-adaptive Design Control system. AQI redefines how organizations manage Design Inputs, Design Outputs, DDP, DHF, V&amp;V cycles, and DCP transforming static documentation into living, AI-governed, sensor-synchronized quality artifacts. The framework introduces three original constructs: (1) the Compliance Generative Layer (CGL) for automated, regulation-aware documentation synthesis; (2) the Dynamic Verification Engine (DVE) for continuous, twin-based validation; and (3) the Predictive Risk Intelligence Module (PRIM) for AI-augmented FMEA and risk scoring aligned with ISO 14971 and ISO 9001 Clause 6.1. A case study from a transit infrastructure manufacturing environment (Aventura Corporation, MTA New York) demonstrates AQI implementation outcomes: 40% reduction in design-related nonconformances, 97% first-pass verification success rate, 100% regulatory submission acceptance, and a 35% decrease in quality-related costs. The AQI Framework is proposed as a universal, cross-industry standard applicable to medical devices, aerospace, automotive, and high-tech manufacturing sectors,",
+  "audiences": [
+   "Space hardware manufacturing quality",
+   "NASA Safety and Mission Assurance",
+   "Satellite manufacturers"
   ]
  },
  {
