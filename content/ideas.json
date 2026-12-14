@@ -512,5 +512,33 @@
         "https://www.nasa.gov/aeronautics/updates-from-nasas-hytec-engine-core-project-show-progress"
       ]
     ]
+  },
+  {
+    "slug": "turning-per-cell-hemoglobin-into-a-microvessel-blockage-forecast",
+    "date": "2026-12-14",
+    "field": "biotech",
+    "title": "Turning Per-Cell Hemoglobin Into a Blockage Forecast",
+    "summary": "Beam's base-edited sickle cell therapy spread fetal hemoglobin across nearly all red cells. A flow model of single cells could ask what that distribution means vessel by vessel.",
+    "post": "beam-risto-cel-base-editing-sickle-cell-ash-2026",
+    "concept": [
+      "On December 12, 2026, at the American Society of Hematology meeting in New Orleans, Ashish Gupta of the University of Minnesota presented updated results from BEACON, Beam Therapeutics' Phase 1/2 trial of risto-cel, a one-time therapy in which a base editor makes single-letter changes in the promoters of the HBG1 and HBG2 genes so that a patient's own blood stem cells switch fetal hemoglobin back on. According to Beam, across 49 patients with a median follow-up of 13.6 months, mean fetal hemoglobin stayed above 60 percent, sickle hemoglobin fell below 40 percent on average, and fetal hemoglobin was present in more than 98 percent of red cells that had not come from transfusions, with no severe vaso-occlusive crises reported after engraftment. That last number, the share of cells carrying any fetal hemoglobin, is reported because the disease is mechanical as well as molecular: a crisis happens when stiffened, sickled cells jam the smallest vessels. But a cell counts as protected on a yes-or-no basis, and the trial's clinical endpoint is a crisis, a rare event that takes many patient-years to measure. How much fetal hemoglobin a given cell needs, and how the spread of concentrations across a patient's cells translates into blockage risk in a capillary bed, remain open.",
+      "The proposal is to treat that per-cell distribution as the input to a fluid-structure interaction model of the microcirculation, and read out a mechanical risk score instead of an average. Flow cytometry already measures fetal hemoglobin cell by cell, so a patient's result is a distribution, not a single number. Each bin of that distribution would be mapped to a cell-mechanics description: how readily the cell deforms, and how it stiffens as oxygen falls and polymerization begins. Those cells would then be simulated as deformable bodies flowing through a network of vessel segments sized like real capillaries and post-capillary venules, with transit times, oxygen gradients and crowding from neighbouring cells all coupled, so that stiff cells can lodge, slow the cells behind them and set off the cascade that a crisis is made of. The output would be a probability of occlusion per vessel segment under defined conditions, aggregated into a patient-level score with uncertainty attached, using Bayesian calibration to carry through what is genuinely uncertain in the cell-mechanics inputs. A score of that kind could be computed within months of infusion from a blood draw, and would say something a mean cannot: whether the remaining unprotected cells in one patient are rare enough, or deformable enough, to stay out of trouble. This draws on Viraj's work in biomedical fluid-structure interaction and Bayesian uncertainty quantification.",
+      "Testing it does not need to wait for clinical data. The model's central claim, that a measured distribution of per-cell hemoglobin predicts jamming, can be checked in microfluidic channels built to capillary dimensions, where blood from treated and untreated donors is driven through under controlled oxygen levels and the actual blockage events are counted and compared against what the simulation predicted for that same sample. A second check would run the model on stored cell-level data from patients whose later clinical course is already known, asking whether the mechanical score separates them better than mean fetal hemoglobin does. If it holds up, trials of this class of therapy would gain an early, mechanistic read on who is protected and how firmly, which matters most for deciding whether a partial response is good enough and for comparing editing strategies that reach different distributions. If the score turns out to track the mean closely after all, that too would be worth knowing: it would mean the simple measurement already captures what the mechanics do."
+    ],
+    "questions": [
+      "What level of fetal hemoglobin within a single red cell is enough to keep it deformable under the oxygen levels and transit times found in real capillary beds, and how sharp is that threshold?",
+      "Does the shape of the per-cell distribution, for instance a narrow band versus a long tail of weakly protected cells, change blockage risk at a fixed mean, and by how much?",
+      "Can a microfluidic blockage assay be standardized well enough that its results transfer between laboratories and can serve as a validation target for such a model?"
+    ],
+    "sources": [
+      [
+        "Beam Therapeutics: Updated data from BEACON Phase 1/2 trial of risto-cel presented at ASH (Dec 12, 2026)",
+        "https://investors.beamtx.com/news-releases/news-release-details/beam-therapeutics-reports-updated-data-beacon-phase-12-trial-0"
+      ],
+      [
+        "STAT: At ASH, excitement over Beam's sickle cell candidate and advances in multiple myeloma",
+        "https://www.statnews.com/2026/12/12/sickle-cell-beam-lymphoma-beone-myeloma-gilead-cure/"
+      ]
+    ]
   }
 ]
