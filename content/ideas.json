@@ -540,5 +540,33 @@
         "https://www.statnews.com/2026/12/12/sickle-cell-beam-lymphoma-beone-myeloma-gilead-cure/"
       ]
     ]
+  },
+  {
+    "slug": "telling-a-universal-robot-brain-how-its-arm-has-worn",
+    "date": "2026-12-21",
+    "field": "robotics",
+    "title": "Telling a Universal Robot Brain How Its Arm Has Worn",
+    "summary": "OmniAct drives unfamiliar arms by reading a description of their bodies. Keeping that description honest as a real arm wears could turn the same controller into a health monitor.",
+    "post": "uw-omniact-one-policy-million-robot-arms",
+    "concept": [
+      "A preprint led by the University of Washington, with the Allen Institute for Artificial Intelligence, the University of North Carolina at Chapel Hill and the National University of Singapore, describes OmniAct, a single 400-million-parameter controller trained on about 1.03 million simulated demonstrations spread across 800,196 procedurally generated robot arms. Xiang Fan and Yuheng Wang are co-first authors and Ranjay Krishna is senior author. Rather than assuming one fixed robot, OmniAct is given a description of the arm in the scene: where each joint sits relative to the cameras, which way it moves, what kind of joint it is, its current position and how the joints connect. According to the authors, it succeeded in 63 percent of 2,000 simulated episodes on withheld arms and scenes, completed 14 of 20 tasks on a Franka Panda arm and 13 of 20 on an OpenYAM arm that it had never been trained on, and lost much of its performance when the number of training arms was cut to one eighth. The physical trials were small and the work has not yet been peer reviewed. One consequence of this design is easy to overlook: the controller is only as good as the body description it is handed, and on a real factory or lab arm that description is usually a nominal one from the datasheet, while the actual machine drifts over time through recalibration, joint wear, backlash, repairs and replaced parts.",
+      "The proposal is to treat the body description as a quantity that is estimated, not declared, and to keep it current with a physics-informed, Bayesian estimator running alongside the controller. During normal operation the arm already produces the evidence needed: commanded versus measured joint positions, camera views of the arm itself, and the outcome of each grasp. An estimator built on the arm's kinematic model would use that evidence to update a probability distribution over the descriptor's own entries, such as joint offsets and axis directions, rather than a single best guess. The controller would then be run not once but on several descriptors drawn from that distribution. If its proposed motions agree, the uncertainty does not matter for the task at hand; if they diverge, the arm has drifted in a way that affects behaviour, and the system can slow down, request a calibration routine, or flag the joint for maintenance. In that way the same cross-embodiment interface that lets one policy drive many arms would also give each individual arm a running, interpretable account of how far it has moved from its nominal self. This connects to Viraj's work on physics-informed prognostics, Bayesian uncertainty quantification and autonomous quality intelligence in manufacturing.",
+      "Much of this can be tested in simulation before any hardware is involved, because procedural generation of the kind OmniAct relies on already varies shape, joint limits, motor behaviour, link sizes and mass. A first study would take arms withheld from training, perturb their true geometry by controlled amounts while handing the policy the unperturbed description, and map how quickly success falls as the mismatch grows and which kinds of error matter most. A second would close the loop, letting the estimator correct the description from operating data, and check whether success recovers and whether policy disagreement across sampled descriptors predicts failure before it happens. On hardware, the same comparison could be made on one arm by shifting a joint's calibration deliberately or adding a known amount of play, then letting the estimator find it. If the approach works, generalist robot controllers would become safer to deploy on ageing equipment, and the drift that currently surfaces as unexplained failed picks would instead show up early as a specific, measurable change in the arm's own description."
+    ],
+    "questions": [
+      "How sensitive is a cross-embodiment policy to small errors in the body description it is given, and are some descriptor entries, such as joint axis directions, far more critical than others?",
+      "Can disagreement among a policy's outputs across descriptors sampled from an uncertainty distribution serve as a reliable early warning of task failure, or does it raise too many false alarms?",
+      "Which wear mechanisms, such as backlash, friction changes or compliance in the joints, cannot be expressed in a geometric body description at all, and what would need to be added to capture them?"
+    ],
+    "sources": [
+      [
+        "arXiv: OmniAct: One Policy, One Million Manipulators",
+        "https://arxiv.org/pdf/2611.33158"
+      ],
+      [
+        "Tech Xplore: Trained on a million virtual robots, an AI can control real arms it has never seen",
+        "https://techxplore.com/news/2026-12-million-virtual-robots-ai-real.html"
+      ]
+    ]
   }
 ]
