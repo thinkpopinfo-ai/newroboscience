@@ -92,6 +92,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(/\.netlify\.app$/.test(location.hostname)){location.replace("https://newroboscience.com"+location.pathname+location.search+location.hash)}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="sJZBIUXRuYw5B9NfWr0sqYLYEgLSaDkHnseAfYERJiU">
 <meta name="google-site-verification" content="aAx_V0ukO6pmtKq9Jmc_pFkkkq-ecz4CJ6ffCnDBWhk">
