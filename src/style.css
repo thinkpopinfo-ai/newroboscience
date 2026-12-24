@@ -218,3 +218,5 @@ a.clear{text-decoration:none}
 .press-page .press-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
 .press-figure{margin:10px auto 26px;max-width:440px}
 .press-figure img{width:100%;height:auto;border-radius:14px}
+.press-page .press-reach{display:inline-block;margin:4px 0 14px;padding:6px 12px;border:1px solid #3a3320;border-radius:999px;background:#1a140b;color:var(--dim);font-size:.92rem}
+.press-page .press-reach b{color:var(--amber);font-size:1.05rem}

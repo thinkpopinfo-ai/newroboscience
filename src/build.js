@@ -232,7 +232,7 @@
   <div class="press-copy">
     <p class="kicker">In the press · Chicago Business</p>
     <h2><a href="/press/${PRESS.slug}/">${PRESS.title}</a></h2>
-    <p>Every chatbot answer ends up as heat inside a chip. In the Chicago Business newspaper, ${AUTHOR} argues that before billions more go into new AI data centers, investors, lenders and local officials should ask for proof that the cooling can keep up.</p>
+    <p>Every chatbot answer ends up as heat inside a chip. In the Chicago Business newspaper, whose website draws more than 1.8 million page views a month, ${AUTHOR} argues that before billions more go into new AI data centers, investors, lenders and local officials should ask for proof that the cooling can keep up.</p>
     <div class="hero-cta"><a class="btn" href="${PRESS.origUrl}" target="_blank" rel="noopener">Read the full article</a><a class="btn ghost" href="${PRESS.pdf}" target="_blank" rel="noopener">Author's copy (PDF)</a><a class="btn ghost" href="/press/${PRESS.slug}/">Why it matters</a></div>
   </div>
 </section>
@@ -505,6 +505,7 @@
   <p class="kicker">As published in Chicago Business</p>
   <h1>${PRESS.title}</h1>
   <p class="post-dek">Every question you ask a chatbot warms a chip somewhere. Multiply that by billions of questions a day, and cooling becomes one of the biggest bets in the AI economy.</p>
+  <p class="press-reach"><b>1.8 million+</b> monthly page views on chicagobusiness.com, where this article was published</p>
   <p class="press-meta"><img src="${PRESS.portrait}" width="48" height="48" alt="Viraj C. Gajera"> By <b>Viraj C. Gajera</b> · Chicago Business · ${fmtDate(PRESS.date)}</p>
   <div class="press-actions"><a class="btn" href="${PRESS.origUrl}" target="_blank" rel="noopener">Read the full article</a><a class="btn ghost" href="${PRESS.pdf}" target="_blank" rel="noopener">Author's copy (PDF)</a></div>
   <figure class="press-figure"><a href="${PRESS.pdf}" target="_blank" rel="noopener"><img src="${PRESS.img}" width="900" height="1125" alt="Viraj C. Gajera: The AI boom's hidden bill is heat, Chicago Business, December 22, 2026"></a></figure>
