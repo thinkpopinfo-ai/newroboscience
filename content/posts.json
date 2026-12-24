@@ -1873,5 +1873,76 @@
         "https://iopscience.iop.org/article/10.3847/2041-8213/ae64e1"
       ]
     ]
+  },
+  {
+    "slug": "grail-galleri-first-fda-approved-multi-cancer-blood-test",
+    "field": "biotech",
+    "date": "2026-12-24",
+    "title": "One Blood Draw, Many Cancers: Galleri Becomes the First FDA-Approved Multi-Cancer Test",
+    "dek": "The FDA has granted premarket approval to GRAIL's Galleri, a blood test that looks for chemical fingerprints of many cancers at once in adults aged 50 and older, while stressing that it does not replace standard screening.",
+    "tags": [
+      "Cancer screening",
+      "Liquid biopsy",
+      "FDA",
+      "Diagnostics",
+      "DNA methylation"
+    ],
+    "body": [
+      [
+        "p",
+        "Most cancer screening works one organ at a time, such as mammograms for the breast and colonoscopies for the bowel. Many of the deadliest cancers, including pancreatic, ovarian and liver cancer, have no routine screening test at all. On December 15, 2026, the US Food and Drug Administration approved a test built to look across many of them at once. Galleri, made by GRAIL, Inc. of Sunnyvale, California, is the first multi-cancer detection test to win FDA approval, and it went through premarket approval, the agency's strictest review route for medical devices."
+      ],
+      [
+        "h2",
+        "How the test works"
+      ],
+      [
+        "p",
+        "A clinician orders the test and a patient gives a routine blood sample, with no fasting needed. In the lab, the test reads tiny fragments of DNA that float freely in blood plasma. Tumors shed their own DNA into the bloodstream, and that DNA carries distinctive patterns of methylation, small chemical tags that switch genes on and off. Using next-generation sequencing, Galleri looks for those cancer-like patterns. The result is either \"Cancer Signal Detected\" or \"No Cancer Signal Detected.\" A positive result also includes a prediction of where in the body the signal is coming from, to guide which follow-up tests to order."
+      ],
+      [
+        "p",
+        "The approval covers adults aged 50 and older who are not already being checked for a suspected cancer."
+      ],
+      [
+        "h2",
+        "What the trials showed"
+      ],
+      [
+        "p",
+        "The FDA based its decision on two large studies: PATHFINDER 2, with about 35,000 adults in the United States and Canada, and NHS-Galleri, with more than 140,000 adults in the United Kingdom. In PATHFINDER 2, the test caught 35 percent of the cancers that were diagnosed over the following 12 months, and it gave a false alarm to only 0.15 percent of people without cancer. In NHS-Galleri, it caught 31.6 percent of cancers, with a false-positive rate of 0.26 percent. Detection was generally stronger for later-stage cancers and for cancer types that have no standard screening test."
+      ],
+      [
+        "p",
+        "The FDA's own plain-language summary puts it in everyday terms: out of every 1,000 people tested, about 7 get a positive result, and about 5 of them turn out to have cancer. Of the roughly 993 who test negative, about 9 are still diagnosed with cancer within a year. That is why the agency says a negative result does not rule out cancer and that people should keep up their regular screenings."
+      ],
+      [
+        "h2",
+        "The open questions"
+      ],
+      [
+        "p",
+        "Catching a cancer earlier only matters if it changes how patients fare, and that has not been settled. Reuters reported that the UK trial did not significantly reduce late-stage diagnoses overall compared with standard care, though fuller results showed fewer stage IV diagnoses in a set of deadly cancers by the third round of screening. Critics such as Diana Zuckerman of the National Center for Health Research worry that a negative result could give false reassurance, and that positive results will send people into extra follow-up testing. Cost is another hurdle: Reuters reported a list price cut to $799, with Medicare coverage of approved tests allowed starting in 2029."
+      ],
+      [
+        "take",
+        "Viraj's perspective: This is a genuine milestone, because it moves blood-based cancer screening from a cash-pay experiment to an FDA-reviewed medical device with clearly stated performance. But the numbers call for humility. The test misses about two out of three cancers within a year, so its real role is as an extra net, not a safety guarantee. What I will be watching is whether longer follow-up shows that people screened this way actually live longer, and whether doctors manage the follow-up of positive results without a flood of unnecessary procedures."
+      ]
+    ],
+    "credit": "Research and development by GRAIL, Inc., with clinical evidence from the PATHFINDER 2 study (US and Canada) and the NHS-Galleri trial (UK); approval by the US Food and Drug Administration's Center for Devices and Radiological Health. Coverage via Reuters.",
+    "sources": [
+      [
+        "FDA: First FDA Approval for Multi-Cancer Detection Blood Test for Adults Aged 50 and Older",
+        "https://www.fda.gov/news-events/press-announcements/first-fda-approval-multi-cancer-detection-blood-test-adults-aged-50-and-older"
+      ],
+      [
+        "FDA: Galleri - P260005 (Recently Approved Devices)",
+        "https://www.fda.gov/medical-devices/recently-approved-devices/galleri-p260005"
+      ],
+      [
+        "Reuters via KFGO: Grail's Galleri becomes first multi-cancer blood test to win US approval",
+        "https://kfgo.com/2026/12/15/grails-cancer-blood-test-gets-us-approval/"
+      ]
+    ]
   }
 ]
