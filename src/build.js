@@ -15,6 +15,21 @@
     aerospace: { name: "Aerospace", color: "#5cd3ff", glyph: "▲", orbit: 2 },
     biotech: { name: "Biotech", color: "#79f2b0", glyph: "●", orbit: 3 },
   };
+  // Featured press: Viraj's article in the Chicago Business newspaper (Dec 22, 2026)
+  const PRESS = {
+    slug: "ai-boom-hidden-bill-is-heat",
+    title: "The AI Boom's Hidden Bill Is Heat",
+    seoTitle: "The AI Boom's Hidden Bill Is Heat | Viraj Gajera in Chicago Business",
+    desc: "In the Chicago Business newspaper, engineer Viraj C. Gajera explains why AI data centers are really giant cooling plants, and the three questions investors should ask before the money moves.",
+    date: "2026-12-22",
+    outlet: "Chicago Business",
+    origUrl: "https://www.chicagobusiness.com/opinion/commentary/ccb-data-centers-heat-oped-20261222/",
+    pdf: "/press/viraj-gajera-ai-boom-hidden-bill-is-heat.pdf",
+    img: "/press/ai-boom-hidden-bill-is-heat.jpg",
+    share: "/press/ai-boom-hidden-bill-is-heat-share.jpg",
+    portrait: "/press/viraj-gajera.jpg",
+    preprint: "https://doi.org/10.2139/ssrn.7655918",
+  };
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
@@ -210,6 +225,16 @@
   </div>
   <div id="orbit-tip" role="status"></div>
   <script>window.ORBIT=${orbit};</script>
+</section>
+
+<section class="press-banner wrap" aria-label="In the press">
+  <a class="press-img" href="/press/${PRESS.slug}/"><img src="${PRESS.img}" width="900" height="1125" alt="Viraj C. Gajera, author of The AI Boom's Hidden Bill Is Heat in the Chicago Business newspaper" loading="lazy"></a>
+  <div class="press-copy">
+    <p class="kicker">In the press · Chicago Business</p>
+    <h2><a href="/press/${PRESS.slug}/">${PRESS.title}</a></h2>
+    <p>Every chatbot answer ends up as heat inside a chip. In the Chicago Business newspaper, ${AUTHOR} argues that before billions more go into new AI data centers, investors, lenders and local officials should ask for proof that the cooling can keep up.</p>
+    <div class="hero-cta"><a class="btn" href="${PRESS.pdf}" target="_blank" rel="noopener">Read the full article</a><a class="btn ghost" href="/press/${PRESS.slug}/">Why it matters</a></div>
+  </div>
 </section>
 
 <section class="ticker" aria-label="Latest headlines"><div class="ticker-track">${tick.concat(tick).map(p => `<a href="${p.url}"><b style="color:${FIELDS[p.field].color}">${p.tx}</b> ${esc(p.title)}</a>`).join("")}</div></section>
@@ -472,6 +497,35 @@
 </main>` + foot(year);
   }
 
+  function renderPress(year) {
+    const path = `/press/${PRESS.slug}/`;
+    const ld = { "@context": "https://schema.org", "@type": "Article", headline: PRESS.title, description: PRESS.desc, datePublished: PRESS.date, dateModified: PRESS.date, image: [SITE + PRESS.share, SITE + PRESS.img], author: { "@id": SITE + "/#viraj", "@type": "Person", name: "Viraj C. Gajera", url: SITE + "/about/" }, publisher: { "@type": "Person", name: AUTHOR }, mainEntityOfPage: SITE + path, isBasedOn: { "@type": "NewsArticle", headline: "The AI boom's hidden bill is heat", url: PRESS.origUrl, datePublished: PRESS.date, author: { "@type": "Person", name: "Viraj C. Gajera" }, publisher: { "@type": "NewsMediaOrganization", name: PRESS.outlet, url: "https://www.chicagobusiness.com" } }, associatedMedia: { "@type": "MediaObject", contentUrl: SITE + PRESS.pdf, encodingFormat: "application/pdf", name: "Author's copy (PDF)" }, keywords: "AI data centers, data center cooling, cold plates, AI chips, Chicago, thermal management, Viraj Gajera" };
+    return head(PRESS.seoTitle, PRESS.desc, path, ld, "article", SITE + PRESS.share) + `
+<main id="main" class="wrap-narrow press-page">
+  <p class="kicker">As published in Chicago Business</p>
+  <h1>${PRESS.title}</h1>
+  <p class="post-dek">Every question you ask a chatbot warms a chip somewhere. Multiply that by billions of questions a day, and cooling becomes one of the biggest bets in the AI economy.</p>
+  <p class="press-meta"><img src="${PRESS.portrait}" width="48" height="48" alt="Viraj C. Gajera"> By <b>Viraj C. Gajera</b> · Chicago Business · ${fmtDate(PRESS.date)}</p>
+  <div class="press-actions"><a class="btn" href="${PRESS.pdf}" target="_blank" rel="noopener">Read the full article (PDF)</a><a class="btn ghost" href="${PRESS.origUrl}" target="_blank" rel="noopener">Read it in Chicago Business</a></div>
+  <figure class="press-figure"><a href="${PRESS.pdf}" target="_blank" rel="noopener"><img src="${PRESS.img}" width="900" height="1125" alt="Viraj C. Gajera: The AI boom's hidden bill is heat, Chicago Business, December 22, 2026"></a></figure>
+  <div class="prose">
+    <h2>Data centers are cooling plants with computers inside</h2>
+    <p>An AI data center sells answers, but what it physically produces is heat. That heat has to be carried away around the clock. When it isn't, the chips slow themselves down to stay safe, and the expensive hardware stops delivering what it was bought for.</p>
+    <h2>The quiet cost: stranded capital</h2>
+    <p>When cooling falls short, nothing dramatic breaks. Chips throttle, operators add extra fans, water or electricity, or racks sit partly empty. In each case, investors end up paying for computing power that never gets used.</p>
+    <h2>Three questions before the money moves</h2>
+    <ul>
+      <li><b>Measure cooling under peak conditions:</b> a full building, the hottest week of the year and the newest chips the tenant plans to install.</li>
+      <li><b>Ask what the models cannot see:</b> a good engineering team can say where its estimates are weakest.</li>
+      <li><b>Treat waste heat as an asset:</b> heat that would otherwise be thrown away could warm nearby greenhouses, offices or apartments.</li>
+    </ul>
+    <h2>The research behind it</h2>
+    <p>The article draws on ${AUTHOR}'s own work on heat in hardware, including his preprint on <a href="${PRESS.preprint}" target="_blank" rel="noopener">single-phase direct-to-chip cold plates for AI accelerators</a> and his study of how a prediction model for 3D-printed rocket-engine parts can go blind to defects it was never built to see.</p>
+  </div>
+  <aside class="take" style="--c:var(--amber)"><p class="take-label">Read the full article</p><p>Open the <a href="${PRESS.pdf}" target="_blank" rel="noopener">author's copy (PDF)</a>, or read it on <a href="${PRESS.origUrl}" target="_blank" rel="noopener">chicagobusiness.com</a>. Want to discuss data-center cooling? Email <a href="mailto:${EMAIL}?subject=Chicago%20Business%20article">${EMAIL}</a>.</p></aside>
+</main>` + foot(year);
+  }
+
   function renderSubPages(year) {
     const out = {};
     out["subscribe/index.html"] = simplePage("/subscribe/", "Subscribe to the newsletter", `Get the newroboscience newsletter by ${AUTHOR}: new research in robotics, aerospace and biotech, every other morning.`, "Newsletter", "Get new research in your inbox",
@@ -515,6 +569,7 @@
     out["ideas/index.html"] = renderIdeas(ideas, year);
     out["live/index.html"] = renderLive(year);
     Object.assign(out, renderSubPages(year));
+    out[`press/${PRESS.slug}/index.html`] = renderPress(year);
     for (const p of posts) {
       out[`posts/${p.slug}/index.html`] = renderPost(p, posts, year);
       out[`covers/${p.slug}.svg`] = coverSvg(p);
@@ -526,7 +581,7 @@
 <pubDate>${rfcDate(p.date)}</pubDate>
 <dc:creator>${AUTHOR}</dc:creator><category>${FIELDS[p.field].name}</category><description>${esc(p.dek)}</description></item>`).join("")}
 </channel></rss>`;
-    const urls = [["/", posts[0].date], ["/about/", posts[0].date], ["/ideas/", [posts[0].date].concat(ideas.map(d => d.date)).sort().pop()], ["/live/", posts[0].date], ["/viraj-lab/", posts[0].date], ["/subscribe/", posts[0].date], ["/research/", posts[0].date]].concat(works.map(w => [`/research/${w.slug}/`, /^\d{4}-\d{2}-\d{2}$/.test(w.date) ? w.date : posts[0].date])).concat(posts.map(p => [p.url, p.date]));
+    const urls = [["/", posts[0].date], ["/about/", posts[0].date], ["/ideas/", [posts[0].date].concat(ideas.map(d => d.date)).sort().pop()], ["/live/", posts[0].date], ["/viraj-lab/", posts[0].date], ["/subscribe/", posts[0].date], ["/research/", posts[0].date], [`/press/${PRESS.slug}/`, PRESS.date]].concat(works.map(w => [`/research/${w.slug}/`, /^\d{4}-\d{2}-\d{2}$/.test(w.date) ? w.date : posts[0].date])).concat(posts.map(p => [p.url, p.date]));
     out["sitemap.xml"] = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(([u, d]) => `<url><loc>${SITE}${u}</loc><lastmod>${d}</lastmod></url>`).join("")}</urlset>`;
     out["5b49c399cb50cf75300218faee9e185b.txt"] = "5b49c399cb50cf75300218faee9e185b"; // IndexNow key (Bing, Yandex, Seznam)
     out["robots.txt"] = `User-agent: *\nAllow: /\nDisallow: /_source/\nSitemap: ${SITE}/sitemap.xml\n`;
@@ -557,6 +612,8 @@
     });
     fs.rmSync(outDir, { recursive: true, force: true });
     for (const [rel, txt] of Object.entries(files)) { const p = path.join(outDir, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, txt); }
+    const staticDir = path.join(here, "../content/static"); // binary files (PDF, images) copied as-is
+    if (fs.existsSync(staticDir)) fs.cpSync(staticDir, outDir, { recursive: true });
     console.log(`Built ${Object.keys(files).length} files into ${outDir}`);
   }
 })(typeof window !== "undefined" ? window : globalThis);
