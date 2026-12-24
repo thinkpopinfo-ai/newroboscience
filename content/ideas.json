@@ -568,5 +568,37 @@
         "https://techxplore.com/news/2026-12-million-virtual-robots-ai-real.html"
       ]
     ]
+  },
+  {
+    "slug": "grading-first-star-candidates-by-what-their-light-is-missing",
+    "date": "2026-12-24",
+    "field": "aerospace",
+    "title": "Grading First-Star Candidates by What Their Light Is Missing",
+    "summary": "Webb's case for first stars in the galaxy Hebe rests on metal lines that never appear. A shared Bayesian scorer could turn each such silence into a probability, so candidates can be ranked side by side.",
+    "post": "webb-hebe-population-iii-first-stars-gn-z11",
+    "concept": [
+      "On December 18, NASA and ESA announced that the James Webb Space Telescope has produced the most detailed evidence so far for Population III stars, the first generation that formed from the hydrogen and helium left by the Big Bang. The evidence comes from Hebe, a faint galaxy near GN-z11 that we see about 440 million years after the Big Bang, at a redshift of roughly 10.6. Roberto Maiolino of the University of Cambridge and Hannah Übler of the Max Planck Institute for Extraterrestrial Physics first noticed it in 2024 as a faint patch of helium emission, and the team then pointed Webb's NIRSpec instrument at it for nearly 39 hours, using data from the JADES and GA-NIFS programs. The spectrum shows a strong ionized helium line and, just as importantly, none of the usual lines from carbon, nitrogen, oxygen or neon. According to the NASA and ESA releases, the light appears to come from two star clusters, each made up of at least 50 percent Population III stars. The researchers argued against Wolf-Rayet stars, a small feeding black hole and the active black hole in GN-z11 one by one, corrected for diffuse helium glow around the source, and describe Population III stars as the most plausible explanation rather than a certainty. The case is careful, but much of its strength rests on lines that are absent, and a non-detection only means something relative to the noise of the spectrum and to how strong each alternative predicts those lines should be. As more candidates turn up, judging each one by bespoke reasoning will make them hard to compare.",
+      "The proposal is an open, physics-based Bayesian scorer that every candidate can be run through in the same way. For a set of competing explanations, including pristine star clusters with different assumed stellar mass distributions, very metal-poor but not pristine populations, Wolf-Rayet stars, accreting black holes, outside ionizing sources and mixtures of these, a forward model built from stellar population synthesis and photoionization physics would predict the whole spectrum, not just the bright lines. Comparing each prediction with the observed spectrum, pixel by pixel and with its measured noise, turns a missing oxygen or carbon line into a quantitative penalty: a hypothesis that predicts a line well above the noise is punished hard, while one that predicts a line below it is barely affected. Nuisance effects such as the diffuse helium glow, dust and the instrument's line spread would be carried as uncertain parameters and marginalized, rather than corrected once and fixed. The output for each object would be a posterior probability for each explanation and a credible interval on its Population III fraction, together with a statement of which future measurement would most change that answer. This draws on the same toolkit Viraj applies in physics-informed prognostics: Bayesian calibration of coupled physical models, uncertainty quantification, and asking what sparse measurements can and cannot reveal about a hidden state.",
+      "The scorer could be validated before it is trusted on any real object. Injection and recovery tests would place synthetic spectra of known origin, with realistic NIRSpec noise, into the pipeline and check that its probabilities are calibrated, meaning that cases scored at 80 percent turn out to be right about 80 percent of the time. Prior sensitivity runs would show how much each verdict depends on unsettled theory, such as how massive the first stars were. Applied to Hebe, a well-studied test case, it should reproduce the qualitative conclusion of Maiolino and colleagues; if it does not, the disagreement would point to the assumption responsible. Because the scorer is built from shared forward models and public spectra, independent groups could rerun it and compare results directly. If it works, the search for the first stars would shift from arguing over single objects to building a catalogue in which every candidate carries a probability, and the expected purity of the sample, the number of false positives it likely contains, could be stated openly as Webb and future telescopes find more systems like Hebe."
+    ],
+    "questions": [
+      "At the depths Webb reaches in a few tens of hours, how strongly can a missing metal line distinguish truly pristine gas from gas that is merely very metal-poor, and where does that discrimination break down?",
+      "How much do posterior Population III probabilities depend on the assumed mass distribution of the first stars, given that the theory itself is unsettled?",
+      "Can teams using different stellar population and photoionization codes agree on a common probability scale, or would differences between the models outweigh differences between the candidates?"
+    ],
+    "sources": [
+      [
+        "NASA Science: Evidence Stacks Up: NASA's Webb Details Some of First Stars to Form",
+        "https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/"
+      ],
+      [
+        "ESA/Webb: Evidence stacks up: Webb details some of first stars to form (weic2623)",
+        "https://esawebb.org/news/weic2623/"
+      ],
+      [
+        "arXiv: The search for Population III: Confirmation of a HeII emitter with no metal lines at z=10.6 (Maiolino et al.)",
+        "https://arxiv.org/abs/2603.20362"
+      ]
+    ]
   }
 ]
