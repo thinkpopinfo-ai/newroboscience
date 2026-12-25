@@ -100,8 +100,17 @@
     if (desc.length > 158) { desc = desc.slice(0, 155).replace(/\s+\S*$/, "") + "…"; }
     const ld = [
       { "@context": "https://schema.org", "@type": "Person", "@id": SITE + "/#viraj", name: AUTHOR, url: SITE + "/about/", jobTitle: ROLE, alumniOf: [{ "@type": "CollegeOrUniversity", name: "Nirma University", address: "Ahmedabad, India" }], email: "mailto:" + EMAIL, address: { "@type": "PostalAddress", addressLocality: "New York", addressRegion: "NY", addressCountry: "US" }, ...(ORCID ? { sameAs: [ORCID, "https://nyit.academia.edu/VirajGajera", "https://sciprofiles.com/profile/viraj_gajera", "https://www.quora.com/profile/Viraj-Gajera"], identifier: ORCID } : {}), knowsAbout: ["Computational multiphysics", "Aerospace propulsion", "Thermal protection systems", "Physics-informed prognostics", "Additive manufacturing", "Biomedical engineering", "Hydrocephalus biomechanics", "Humanoid robotics", "Quality engineering", "Robotics", "Aerospace engineering", "Biotechnology"] },
-      { "@context": "https://schema.org", "@type": "WebSite", name: BRAND, url: SITE + "/", author: { "@id": SITE + "/#viraj" }, publisher: { "@id": SITE + "/#viraj" }, description: TAGLINE },
+      { "@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", name: "NewRoboScience", alternateName: [BRAND, "New Robo Science"], url: SITE + "/", logo: SITE + "/favicon.svg", founder: { "@id": SITE + "/#viraj" }, description: TAGLINE, knowsAbout: ["Robotics", "Humanoid robotics", "Aerospace engineering", "Space exploration", "Biotechnology", "Artificial intelligence", "Mechanical engineering", "AI data center cooling"] },
+      { "@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", name: "NewRoboScience", alternateName: [BRAND, "New Robo Science"], url: SITE + "/", author: { "@id": SITE + "/#viraj" }, publisher: { "@id": SITE + "/#org" }, description: TAGLINE, inLanguage: "en-US" },
     ];
+    // BreadcrumbList for every page below the homepage (only links to pages that exist)
+    if (path !== "/") {
+      const seg = path.split("/").filter(Boolean), items = [{ "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }];
+      const SECTIONS = { research: ["Research", "/research/"], ideas: ["Ideas Lab", "/ideas/"] };
+      if (seg.length > 1 && SECTIONS[seg[0]]) items.push({ "@type": "ListItem", position: 2, name: SECTIONS[seg[0]][0], item: SITE + SECTIONS[seg[0]][1] });
+      items.push({ "@type": "ListItem", position: items.length + 1, name: title.split(" | ")[0], item: url });
+      ld.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items });
+    }
     if (extraLd) ld.push(extraLd);
     return `<!doctype html>
 <html lang="en">
@@ -281,8 +290,8 @@
     const sources = p.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener" target="_blank">${esc(t)}</a></li>`).join("");
     const same = posts.filter(q => q.slug !== p.slug && q.field === p.field), other = posts.filter(q => q.slug !== p.slug && q.field !== p.field);
     const more = same.slice(0, 2).concat(other).slice(0, 3);
-    const ld = { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.dek, datePublished: p.date, dateModified: p.date, author: { "@type": "Person", name: AUTHOR, url: SITE + "/about/" }, publisher: { "@type": "Person", name: AUTHOR }, mainEntityOfPage: SITE + p.url, keywords: p.tags.join(", "), articleSection: f.name };
-    if (p.image) ld.image = p.image.url;
+    const ld = { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.dek, datePublished: p.date, dateModified: p.date, author: { "@type": "Person", "@id": SITE + "/#viraj", name: AUTHOR, url: SITE + "/about/" }, publisher: { "@id": SITE + "/#org" }, mainEntityOfPage: SITE + p.url, keywords: p.tags.join(", "), articleSection: f.name, inLanguage: "en-US" };
+    ld.image = p.image ? p.image.url : `${SITE}/covers/${p.slug}-wide.svg`;
     const hero = p.image
       ? `<figure class="post-art"><img src="${esc(p.image.url)}" alt="${esc(p.image.alt || p.title)}"><figcaption>${esc(p.image.credit || "")}</figcaption></figure>`
       : `<figure class="post-art"><img src="/covers/${p.slug}-wide.svg" alt="Generative cover art for ${esc(p.title)}" width="1200" height="520"></figure>`;
