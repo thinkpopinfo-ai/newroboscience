@@ -1944,5 +1944,72 @@
         "https://kfgo.com/2026/12/15/grails-cancer-blood-test-gets-us-approval/"
       ]
     ]
+  },
+  {
+    "slug": "rice-flat-space-kinodynamic-planning-milliseconds-science-robotics",
+    "field": "robotics",
+    "date": "2026-12-28",
+    "title": "From Seconds to Milliseconds: Rice Researchers Map a Faster Way for Robots to Plan Their Moves",
+    "dek": "In a Science Robotics Viewpoint, Rice University's Lydia Kavraki and Thai Duong explain how a mathematical shortcut called differential flatness lets many robots plan smooth, physically realistic motions in milliseconds on ordinary CPUs, and lay out seven directions the idea could go next.",
+    "tags": [
+      "Motion planning",
+      "Kinodynamic planning",
+      "Differential flatness",
+      "Robot arms",
+      "Drones"
+    ],
+    "body": [
+      [
+        "p",
+        "Before a robot arm swings toward a shelf or a drone threads its way through a doorway, software has to work out a path that avoids obstacles and that the machine can actually follow, given its speed limits, momentum and motors. Planning that respects the physics of motion, not just the geometry of the room, is called kinodynamic planning, and it has long been slow. According to Rice University, popular sampling-based planners that simulate the robot's dynamics step by step often need several seconds to find an answer, and the paths they return tend to wander."
+      ],
+      [
+        "p",
+        "In a Viewpoint article in the 10th-anniversary special issue of Science Robotics, publicized by Rice on December 21, 2026, computer scientist Lydia E. Kavraki and postdoctoral researcher Thai Duong describe how their group and colleagues have been attacking that bottleneck, and where the approach could lead."
+      ],
+      [
+        "h2",
+        "The shortcut: plan in a simpler space"
+      ],
+      [
+        "p",
+        "The trick rests on a property called differential flatness. For many machines, a small set of outputs is enough to describe the whole motion. For a quadrotor drone, for example, those outputs are its position and its heading. If you know how those few numbers change over time, everything else about the drone's motion follows. Rice notes that the same property holds for robot arms, ground robots, mobile and aerial manipulators, and even soft robot arms."
+      ],
+      [
+        "p",
+        "Instead of simulating the full, complicated dynamics, the planner works in this lower-dimensional flat space, where the dynamics become linear. Two candidate positions can be joined with a simple polynomial curve, and the resulting path can be checked for collisions extremely quickly. The release says those checks run in the nanosecond range by spreading the work across a CPU's parallel processing. The outcome, as described by Rice and by coverage in Interesting Engineering, is smooth, dynamically feasible and safe motion in milliseconds on cheap, widely available computers that use only CPUs, with no specialized hardware."
+      ],
+      [
+        "h2",
+        "Seven frontiers"
+      ],
+      [
+        "p",
+        "The Viewpoint is a forward-looking piece rather than a report of a commercial product. Kavraki and Duong outline seven research directions. They include upgrading existing geometric planners into kinodynamic ones that can run on small edge devices, building roadmaps that can be reused across tasks, and synchronizing several robots in time so that, for instance, two arms can lift an object together without separate scheduling software. Other examples include carrying a cup of water without spilling, controlling self-balancing two-wheeled robots, and pairing the method with dynamics models learned by neural networks. Duong summarizes the goal plainly: \"These research frontiers unlock extremely efficient, reactive and safe robot operations.\""
+      ],
+      [
+        "p",
+        "The work was supported in part by the U.S. Army Engineer Research and Development Center and the National Science Foundation."
+      ],
+      [
+        "take",
+        "Viraj's perspective: Speed in planning is not just a convenience. A robot that can replan in milliseconds can react to a person stepping into its path or a box sliding off a conveyor, instead of freezing while it thinks. What I like here is the emphasis on ordinary CPUs: if fast, physics-aware planning runs on cheap hardware, it can spread to small warehouse robots, drones and hobby platforms, not just research labs. The open question is how far the idea stretches, since not every robot is differentially flat, and real machines add friction, contact and uncertainty. Watch the frontiers the authors flag, especially multi-robot coordination and learned dynamics, to see whether these speedups hold up outside clean benchmarks."
+      ]
+    ],
+    "credit": "Research by Lydia E. Kavraki and Thai Duong, Department of Computer Science and Ken Kennedy Institute, Rice University. Coverage via Rice News and Interesting Engineering.",
+    "sources": [
+      [
+        "Rice News: Rice research on ultrafast kinodynamic planning unfolds exciting opportunities for robotics",
+        "https://news.rice.edu/news/2026/rice-research-ultrafast-kinodynamic-planning-unfolds-exciting-opportunities-robotics"
+      ],
+      [
+        "Science Robotics: Efficient Sampling-based Kinodynamic Planning: Emerging Opportunities for Robotics",
+        "https://www.science.org/doi/10.1126/scirobotics.ael2794"
+      ],
+      [
+        "Interesting Engineering: Robots could plan complex movements in milliseconds with new CPU-powered method",
+        "https://interestingengineering.com/ai-robotics/rice-researchers-ultrafast-robot-motion-planning"
+      ]
+    ]
   }
 ]
