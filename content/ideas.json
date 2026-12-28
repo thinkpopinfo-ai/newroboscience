@@ -600,5 +600,37 @@
         "https://arxiv.org/abs/2603.20362"
       ]
     ]
+  },
+  {
+    "slug": "setting-cancer-blood-test-intervals-the-way-engineers-inspect-cracks",
+    "date": "2026-12-28",
+    "field": "biotech",
+    "title": "Setting Cancer Blood-Test Intervals the Way Engineers Inspect Cracks",
+    "summary": "Galleri misses many early cancers, so a negative result fades in value over time. Damage-tolerance logic from aerospace could turn that into a stated residual risk and a reasoned retest date.",
+    "post": "grail-galleri-first-fda-approved-multi-cancer-blood-test",
+    "concept": [
+      "On December 15, 2026, the US Food and Drug Administration approved GRAIL's Galleri through premarket approval, making it the first multi-cancer detection blood test cleared by the agency. It is approved for adults aged 50 and older who are not already being checked for a suspected cancer. The test reads methylation patterns on cell-free DNA that tumors shed into the blood and reports either a cancer signal or no signal, with a predicted origin when a signal is found. According to the FDA, the approval rested on PATHFINDER 2, with about 35,000 adults, where the test caught 35 percent of cancers diagnosed over the following 12 months with a false-positive rate of 0.15 percent, and NHS-Galleri, with more than 140,000 adults, where it caught 31.6 percent with a false-positive rate of 0.26 percent. Detection was generally stronger for later-stage cancers. The FDA's plain-language summary notes that of roughly 993 people in every 1,000 who test negative, about 9 are still diagnosed with cancer within a year, which is why the agency stresses that a negative result does not rule out cancer. What a negative result leaves open is the practical question every patient and doctor will ask: how long does it keep meaning anything, and when is it worth testing again?",
+      "The proposal is to borrow the damage-tolerance method that aerospace engineers use to schedule inspections of cracks that grow over time. In that method, an inspection is characterized by a probability-of-detection curve that rises with crack size, a growth model predicts how fast an undetected crack could reach a dangerous size, and the inspection interval is chosen so that a crack missed at one inspection is very likely caught before it becomes critical. The cancer analogue would treat the amount of tumor DNA in the blood as the quantity the test detects, fit a probability-of-detection curve for Galleri against cancer type and stage from trial follow-up data, and pair it with growth and shedding models for each cancer type, all with Bayesian uncertainty on every parameter. A negative result then becomes evidence that updates a person's prior risk, set by age and other known risk factors, into a posterior distribution over undetected disease that widens month by month. From that distribution the framework would report a residual risk with a credible interval and the retest time at which that risk crosses a threshold agreed with clinicians. This is the same toolkit Viraj applies to physics-informed prognostics of fatigue failure: Bayesian calibration, uncertainty quantification and planning inspections around what a sparse measurement can and cannot see.",
+      "The framework could be built and checked against data that already exist or are being gathered. The probability-of-detection curves and growth parameters would be calibrated on one part of the follow-up record from studies such as PATHFINDER 2 and NHS-Galleri and then tested on held-out participants, asking whether people assigned a given residual risk were later diagnosed at about that rate. Sensitivity analyses would show how strongly the recommended interval depends on unsettled assumptions, such as how much DNA early tumors of each type shed. Because critics such as Diana Zuckerman of the National Center for Health Research, as reported by Reuters, worry about false reassurance from negative results and extra follow-up testing after positive ones, the same model could be used to compare screening schedules by expected cancers caught earlier against expected false alarms, so that the trade-off is stated in numbers rather than left implicit. If it worked, a negative result would come with an honest statement of what it does and does not exclude and for how long, and retesting would follow a reasoned schedule instead of a habit, while the larger question of whether earlier detection improves survival remains for the long-term trials to answer."
+    ],
+    "questions": [
+      "Can a probability-of-detection curve for a methylation blood test be estimated reliably for individual cancer types from trial follow-up, when early-stage cases of rarer cancers are few?",
+      "How well do tumor growth and DNA-shedding rates measured in diagnosed patients describe the cancers that a negative screen misses, which may be slower or quieter by nature?",
+      "Should a retest interval be set by a fixed residual-risk threshold for everyone, or adapted to each person's prior risk, and how would either choice change the balance of cancers found against false alarms?"
+    ],
+    "sources": [
+      [
+        "FDA: First FDA Approval for Multi-Cancer Detection Blood Test for Adults Aged 50 and Older",
+        "https://www.fda.gov/news-events/press-announcements/first-fda-approval-multi-cancer-detection-blood-test-adults-aged-50-and-older"
+      ],
+      [
+        "FDA: Galleri - P260005 (Recently Approved Devices)",
+        "https://www.fda.gov/medical-devices/recently-approved-devices/galleri-p260005"
+      ],
+      [
+        "Reuters via KFGO: Grail's Galleri becomes first multi-cancer blood test to win US approval",
+        "https://kfgo.com/2026/12/15/grails-cancer-blood-test-gets-us-approval/"
+      ]
+    ]
   }
 ]
