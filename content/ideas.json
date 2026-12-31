@@ -632,5 +632,33 @@
         "https://kfgo.com/2026/12/15/grails-cancer-blood-test-gets-us-approval/"
       ]
     ]
+  },
+  {
+    "slug": "borrowing-rocket-slosh-models-so-robots-can-carry-liquids-fast",
+    "date": "2026-12-31",
+    "field": "robotics",
+    "title": "Borrowing Rocket Slosh Models So Robots Can Carry Liquids Fast",
+    "summary": "Rice researchers show flat-space planning gives robots physics-aware motion in milliseconds. Adding a calibrated slosh model could let them carry open liquids quickly without spilling.",
+    "post": "rice-flat-space-kinodynamic-planning-milliseconds-science-robotics",
+    "concept": [
+      "In a Viewpoint in the 10th-anniversary special issue of Science Robotics, publicized by Rice University on December 21, 2026, computer scientist Lydia E. Kavraki and postdoctoral researcher Thai Duong describe how differential flatness can speed up kinodynamic planning, which is motion planning that respects a robot's speed limits, momentum and motors rather than just the geometry of the room. According to Rice, popular sampling-based planners that simulate dynamics step by step often need several seconds and return wandering paths. For many machines, including drones, robot arms, ground robots, mobile and aerial manipulators and even soft arms, a small set of outputs describes the whole motion, so planning can happen in a simpler flat space where candidate states are joined by polynomial curves and collision checks run in the nanosecond range on ordinary CPUs. Among the frontiers the authors list is carrying a cup of water without spilling. That example points to a wider gap: the liquid itself has dynamics the robot's own model does not contain, and a trajectory that is perfectly feasible for the arm can still throw its contents over the rim.",
+      "The proposal is to give the planner the kind of reduced-order slosh model that rocket engineers use for propellant in tanks, where a moving liquid is represented by an equivalent pendulum or spring-mass whose natural frequency and damping depend on container shape, fill level and viscosity. The planner would keep searching in the robot's flat space, but every candidate polynomial segment would also be scored against the slosh model, which predicts how far the free surface tilts under the accelerations that segment imposes. Spill risk becomes a constraint, the predicted surface angle staying below a rim limit, checked alongside collisions. Because fill level and liquid properties are rarely known exactly, the slosh parameters would be treated as uncertain and updated with Bayesian calibration from what the robot already senses, such as the oscillating force at a wrist force-torque sensor in the first moments after pickup. The planner would then require the rim constraint to hold with a stated probability across the remaining uncertainty, accepting slower paths only when the liquid is poorly characterized. This draws directly on Viraj's work in subcooled propellant management for rocket engines and in Bayesian calibration and uncertainty quantification. It is a hypothesis to test, including whether the combined arm-and-liquid model keeps enough of the flat structure for the speed advantage to survive.",
+      "A first test needs only a robot arm, transparent containers of different shapes, liquids of different viscosities and a camera that tracks the free surface. The slosh model would be calibrated on some runs and judged on others by how well it predicts the measured surface motion, and the full planner would be compared with a cautious fixed speed limit and with a nominal flat planner that ignores the liquid, counting spills, peak surface angle and time to complete the move. A second stage would check whether the calibration stays honest when the fill level changes between pickups, and whether the extra slosh checks keep planning within the millisecond times the Rice group reports. If it worked, robots in laboratories, hospitals, kitchens and process plants could move open containers at speeds set by what the liquid can tolerate rather than by a conservative guess, and the same approach could extend to the authors' multi-robot frontier, such as two arms carrying a shared vessel."
+    ],
+    "questions": [
+      "Does adding an equivalent-pendulum slosh model to a robot's dynamics preserve differential flatness, or does it force a hybrid planner that gives back part of the millisecond speed-up?",
+      "How few seconds of wrist force-torque data are enough to calibrate slosh frequency and damping well enough to plan safely, especially for viscous or partly filled containers?",
+      "At what accelerations do simple equivalent-mechanical slosh models stop predicting spills, for example when the surface breaks or the liquid climbs the wall, and how should a planner detect that it has left the model's valid range?"
+    ],
+    "sources": [
+      [
+        "Rice News: Rice research on ultrafast kinodynamic planning unfolds exciting opportunities for robotics",
+        "https://news.rice.edu/news/2026/rice-research-ultrafast-kinodynamic-planning-unfolds-exciting-opportunities-robotics"
+      ],
+      [
+        "Science Robotics: Efficient Sampling-based Kinodynamic Planning: Emerging Opportunities for Robotics",
+        "https://www.science.org/doi/10.1126/scirobotics.ael2794"
+      ]
+    ]
   }
 ]
