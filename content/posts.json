@@ -2011,5 +2011,76 @@
         "https://interestingengineering.com/ai-robotics/rice-researchers-ultrafast-robot-motion-planning"
       ]
     ]
+  },
+  {
+    "slug": "nasa-roman-coronagraph-10-millionfold-starlight-suppression",
+    "field": "aerospace",
+    "date": "2026-12-31",
+    "title": "Dimming a Star Ten Million Times: NASA's Roman Coronagraph Clears Its Bar Early",
+    "dek": "While the Roman Space Telescope is still being commissioned, its coronagraph has cut the glare of a star by more than a factor of 10 million, meeting the minimum NASA set for it to count as a success.",
+    "tags": [
+      "Roman Space Telescope",
+      "coronagraph",
+      "exoplanets",
+      "NASA JPL",
+      "space telescopes"
+    ],
+    "body": [
+      [
+        "p",
+        "Finding a planet around another star is hard mainly because of glare. The star is far brighter than any world circling it, so the planet's faint reflected light gets lost. A coronagraph tackles this by blocking the starlight inside the telescope. NASA says the Coronagraph Instrument on its Nancy Grace Roman Space Telescope has now suppressed a star's light by a factor of more than 10 million. That is above the minimum the agency required for the instrument to be judged a success, and the team reached it ahead of schedule, while the observatory is still in its commissioning phase."
+      ],
+      [
+        "h2",
+        "How the team got there"
+      ],
+      [
+        "p",
+        "Engineers at NASA's Jet Propulsion Laboratory (JPL) call the method \"digging the dark hole.\" It starts with a mask over the bright center of the star, which Hubble and Webb can also do. Roman goes further with two small flexible mirrors, each a little larger than a golf ball. About 1,600 pistons behind each mirror bend its surface by tiny amounts to cancel out microscopic flaws in the telescope's optics. Those flaws also shift with temperature and weightlessness, so the correction has to be done in space after launch."
+      ],
+      [
+        "p",
+        "The tuning took dozens of iterations, each lasting hours. JPL software calculated each new mirror shape, and the instrument operations team at Caltech's IPAC sent the commands up to the spacecraft. The team first worked on the star Beta Carinae, for which NASA released a several-millionfold result on December 7. To meet the goal they needed roughly ten times more suppression, and they also had to repeat it on a second, dimmer star. They chose 11 Ursae Minoris, observed from December 1 to 4. With the mirrors already set, the stray light dropped right away."
+      ],
+      [
+        "p",
+        "The final step is called angular differential imaging. The spacecraft is rotated slightly so the star is seen from several angles. Leftover specks caused by the telescope's own flaws move with the observatory, like a smudge on a camera lens, so software can subtract them. A speck that stays put is a candidate planet."
+      ],
+      [
+        "h2",
+        "Why it matters"
+      ],
+      [
+        "p",
+        "Most exoplanets are found indirectly, from the way they dim or tug on their star. Direct imaging collects light from the planet itself, and that light carries clues about its atmosphere. NASA says Roman's coronagraph already blocks starlight about 100 times better than Hubble's coronagraph. In the coming months the team will test it on stars with different properties. It may be able to directly image planets similar in size and brightness to Jupiter."
+      ],
+      [
+        "h2",
+        "The long road to another Earth"
+      ],
+      [
+        "p",
+        "The bar is much higher for planets like our own. Earth is about 10 billion times fainter than the Sun, so spotting an Earth twin would take roughly 1,000 times more suppression than Roman just showed. That is the goal of NASA's Habitable Worlds Observatory concept. JPL project manager Tom Luchik called the early result \"a testament to the many people who got us here.\""
+      ],
+      [
+        "take",
+        "Viraj's perspective: What stands out to me is the engineering. Thousands of tiny actuators, re-tuned in orbit because space itself warps the optics, are what turn a good telescope into a planet-finding one. Clearing the minimum during commissioning, and on two different stars, suggests the hardware and the control loop are both sound. Over the next few months, watch whether the team pushes further past 10 million and whether a first directly imaged giant planet follows. Each factor of ten is a step on the road toward the 10-billion-fold contrast an Earth-finder will need."
+      ]
+    ],
+    "credit": "Research by the Roman Coronagraph Instrument team at NASA's Jet Propulsion Laboratory (managed by Caltech), with instrument operations at Caltech's IPAC, for NASA's Nancy Grace Roman Space Telescope mission. Coverage via NASA Science and Phys.org.",
+    "sources": [
+      [
+        "NASA Science: NASA's Roman Coronagraph Achieves Key Goal",
+        "https://science.nasa.gov/blogs/roman/2026/12/22/nasas-roman-coronagraph-achieves-key-goal/"
+      ],
+      [
+        "Phys.org: NASA's Roman Coronagraph achieves key goal, suppressing stellar glare more than 10 millionfold",
+        "https://phys.org/news/2026-12-nasa-roman-coronagraph-key-goal.html"
+      ],
+      [
+        "NASA JPL: NASA's Roman Successfully Masks Glare of Nearby Star Beta Carinae",
+        "https://www.jpl.nasa.gov/news/nasas-roman-successfully-masks-glare-of-nearby-star-beta-carinae/"
+      ]
+    ]
   }
 ]
