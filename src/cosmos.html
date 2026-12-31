@@ -1,0 +1,89 @@
+<main id="main" class="wrap cosmos">
+  <header class="cos-head">
+    <p class="kicker">Live space observatory</p>
+    <h1><span>Cosmos Live</span> <em>by Viraj Gajera</em></h1>
+    <p class="post-dek">Watch Earth from the International Space Station, see which spacecraft are calling home, and follow the Sun, Mars and passing asteroids, all from official public sources.</p>
+  </header>
+
+  <section class="cos-stage" aria-label="Live viewer">
+    <div class="cos-screen">
+      <div class="cos-frame" id="cos-frame"><iframe id="cos-if" src="https://www.youtube.com/embed/1NnJYU17ulc?rel=0&amp;playsinline=1" title="Earth from the space station, official NASA stream" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <div class="cos-now"><div><p><span class="tag live-t" id="cos-tag">Live video</span> <b id="cos-title">Earth from the space station</b></p><p id="cos-desc">High-definition views of Earth from a camera on the station's Harmony module. The picture goes dark on the night side of each orbit and during signal gaps.</p></div>
+      <div class="cos-act"><button type="button" class="btn ghost" id="cos-full">Full screen</button><a class="btn ghost" id="cos-src" href="https://www.youtube.com/watch?v=1NnJYU17ulc" target="_blank" rel="noopener">Open source</a></div></div>
+    </div>
+    <div class="cos-chan" role="group" aria-label="Choose a channel">
+      <button type="button" class="on" aria-pressed="true" data-src="https://www.youtube.com/embed/1NnJYU17ulc?rel=0&amp;playsinline=1" data-link="https://www.youtube.com/watch?v=1NnJYU17ulc" data-tag="Live video" data-desc="High-definition views of Earth from a camera on the station's Harmony module. The picture goes dark on the night side of each orbit and during signal gaps."><b>Earth from the space station</b><small>NASA live video</small></button>
+      <button type="button" aria-pressed="false" data-src="https://www.youtube.com/embed/-7rurBIgjgw?rel=0&amp;playsinline=1" data-link="https://www.youtube.com/watch?v=-7rurBIgjgw" data-tag="Live video" data-desc="NASA's main video feed from the International Space Station. Views switch between cameras, and the feed can pause when the station is out of contact."><b>Space station main feed</b><small>NASA live video</small></button>
+      <button type="button" aria-pressed="false" data-src="https://www.youtube.com/embed/PhI1EBqEcmc?rel=0&amp;playsinline=1" data-link="https://www.youtube.com/watch?v=PhI1EBqEcmc" data-tag="Live video" data-desc="The Artemis III rocket hardware at Kennedy Space Center in Florida, ahead of its tanking test. NASA ends this stream when the campaign is over."><b>Artemis III at the launch site</b><small>NASA live video</small></button>
+      <button type="button" aria-pressed="false" data-src="https://eyes.nasa.gov/apps/dsn-now/dsn.html" data-link="https://eyes.nasa.gov/apps/dsn-now/dsn.html" data-tag="Live telemetry" data-desc="NASA's giant antennas in Spain, California and Australia, and the spacecraft each one is talking to right now. Tap a dish for signal details."><b>Deep Space Network Now</b><small>NASA/JPL antenna status</small></button>
+      <button type="button" aria-pressed="false" data-src="https://eyes.nasa.gov/apps/solar-system/" data-link="https://eyes.nasa.gov/apps/solar-system/" data-tag="Simulation" data-desc="Fly to planets, moons and spacecraft in NASA's 3D model. Positions come from mission data; this is a simulation, not camera footage. Best on Wi-Fi."><b>3D solar system</b><small>NASA Eyes simulation</small></button>
+      <button type="button" aria-pressed="false" data-src="https://eyes.nasa.gov/apps/asteroids/" data-link="https://eyes.nasa.gov/apps/asteroids/" data-tag="Simulation" data-desc="Near-Earth asteroids and comets on their calculated orbits, with the next close approaches. A simulation, best on Wi-Fi."><b>3D asteroid watch</b><small>NASA Eyes simulation</small></button>
+    </div>
+  </section>
+  <p class="cos-help">Stream not playing? NASA sometimes restarts its feeds. See everything on air now on <a href="https://www.youtube.com/@NASA/streams" target="_blank" rel="noopener">NASA's live channel</a>.</p>
+
+  <section class="cos-next" id="cos-next" data-until="2027-01-07T22:00:00Z" hidden>
+    <h2>Next NASA broadcasts</h2>
+    <ul>
+      <li data-end="2027-01-07T00:00:00Z"><b>Artemis III tanking test</b><span>Wednesday, January 6, 7 AM New York time</span><a href="https://www.youtube.com/watch?v=esHTyXXkwJI" target="_blank" rel="noopener">Set a reminder</a></li>
+      <li data-end="2027-01-07T22:00:00Z"><b>Artemis III tanking test news conference</b><span>Thursday, January 7, 1 PM New York time</span><a href="https://www.youtube.com/@NASA/streams" target="_blank" rel="noopener">NASA streams</a></li>
+    </ul>
+  </section>
+
+  <section class="cos-sec" id="iss">
+    <div class="cos-sec-h"><h2>Where is the space station?</h2><span class="tag">Calculated orbit</span></div>
+    <div class="cos-iss">
+      <canvas id="iss-globe" role="img" aria-label="Globe showing the calculated position of the International Space Station"></canvas>
+      <div>
+        <dl class="cos-dl" id="iss-data"><div><dt>Over</dt><dd id="iss-pos">Loading…</dd></div><div><dt>Altitude</dt><dd id="iss-alt">–</dd></div><div><dt>Speed</dt><dd id="iss-vel">–</dd></div><div><dt>Station is in</dt><dd id="iss-vis">–</dd></div></dl>
+        <p class="cos-note" id="iss-note">The position is worked out from published orbit data, not measured by radar. The dotted line is the path for the next 90 minutes.</p>
+        <p class="cos-note"><a href="https://spotthestation.nasa.gov/" target="_blank" rel="noopener">Find when it passes over your home</a> · Data: <a href="https://wheretheiss.at/" target="_blank" rel="noopener">Where the ISS at?</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cos-sec" id="sun">
+    <div class="cos-sec-h"><h2>The Sun today</h2><span class="tag">Near real time</span></div>
+    <div class="cos-sun">
+      <figure><img id="sun-img" src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0171.jpg" width="1024" height="1024" alt="Latest image of the Sun from NASA's Solar Dynamics Observatory" loading="lazy" referrerpolicy="no-referrer"><figcaption id="sun-cap">The capture time is printed on the image. Courtesy of NASA/SDO and the AIA, EVE and HMI science teams.</figcaption></figure>
+      <div>
+        <div class="cos-pick" role="group" aria-label="Choose a view of the Sun">
+          <button type="button" class="on" data-sun="0171" data-t="Magnetic loops in the corona, about 600,000 °C.">Loops</button><button type="button" data-sun="0193" data-t="The hot corona. Dark patches are coronal holes, where fast solar wind escapes.">Corona</button><button type="button" data-sun="0304" data-t="The cooler lower atmosphere, where prominences arch off the edge.">Prominences</button><button type="button" data-sun="0131" data-t="The hottest material, best for spotting solar flares.">Flares</button><button type="button" data-sun="HMIIC" data-t="The visible surface. Dark spots are sunspots.">Sunspots</button><button type="button" data-sun="HMIB" data-t="The magnetic field: white points toward us, black points away.">Magnetic field</button>
+        </div>
+        <p id="sun-t">Magnetic loops in the corona, about 600,000 °C.</p>
+        <dl class="cos-dl"><div><dt>Solar wind</dt><dd id="wind">–</dd></div><div><dt>Geomagnetic activity (Kp)</dt><dd id="kp">–</dd></div></dl>
+        <div id="kp-chart" class="kp" role="img" aria-label="Kp index over recent days"></div>
+        <p class="cos-note">Kp runs from 0 to 9. At 5 and above there is a geomagnetic storm, which can bring auroras farther from the poles and disturb GPS, radio and satellites. Data: <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA Space Weather Prediction Center</a> · <a href="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast" target="_blank" rel="noopener">Aurora forecast</a> · <a id="sun-48" href="https://sdo.gsfc.nasa.gov/data/latest48.php?q=0171" target="_blank" rel="noopener">48-hour video</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cos-sec" id="mars">
+    <div class="cos-sec-h"><h2>Latest from Mars</h2><span class="tag">Recently received</span></div>
+    <p class="cos-note" id="mars-note">Raw photos from the Perseverance rover, as they reach Earth.</p>
+    <div class="cos-mars" id="mars-grid"><p class="radar-msg">Loading photos…</p></div>
+    <p class="cos-note">Images: NASA/JPL-Caltech · <a href="https://mars.nasa.gov/mars2020/multimedia/raw-images/" target="_blank" rel="noopener">All Perseverance photos</a></p>
+  </section>
+
+  <section class="cos-sec" id="asteroids">
+    <div class="cos-sec-h"><h2>Asteroids passing this week</h2><span class="tag">Calculated orbit</span></div>
+    <p class="cos-note">The closest passes in the next seven days. A close approach is not an expected impact. 1 lunar distance (LD) is about 384,400 km.</p>
+    <div class="cos-table" id="neo"><p class="radar-msg">Loading asteroid data…</p></div>
+    <p class="cos-note">Data: <a href="https://api.nasa.gov/" target="_blank" rel="noopener">NASA NeoWs</a> · Official tables and risk assessments: <a href="https://cneos.jpl.nasa.gov/" target="_blank" rel="noopener">NASA/JPL CNEOS</a></p>
+  </section>
+
+  <section class="cos-sec" id="earth">
+    <div class="cos-sec-h"><h2>Earth from orbit</h2><span class="tag">Near real time</span></div>
+    <div class="cos-earth">
+      <figure><img id="epic" alt="Full Earth seen from the DSCOVR spacecraft, about 1.5 million km away" width="1080" height="1080" loading="lazy" hidden><figcaption id="epic-cap">Loading the latest full-Earth photo…</figcaption></figure>
+      <div><h3>Natural events being tracked</h3><ul id="eonet" class="cos-ev"><li>Loading events…</li></ul>
+      <p class="cos-note">Data: <a href="https://eonet.gsfc.nasa.gov/" target="_blank" rel="noopener">NASA EONET</a> · Explore today's satellite pictures in <a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener">NASA Worldview</a></p></div>
+    </div>
+  </section>
+
+  <section class="cos-sec cos-about">
+    <h2>About Cosmos Live</h2>
+    <p>Cosmos Live is put together by <a href="/about/">Viraj Gajera</a>, an engineer in New York, as part of newroboscience. It gathers public feeds from NASA, NOAA and other open sources in one place and labels each one: live video, live telemetry, near real time, calculated, or simulation.</p>
+    <p>newroboscience is independent. It is not affiliated with or endorsed by NASA. All footage and data belong to their credited sources.</p>
+  </section>
+</main>

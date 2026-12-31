@@ -143,7 +143,9 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <a class="logo" href="/" aria-label="${BRAND} home"><span class="logo-dot"></span>${BRAND}</a>
-  <nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-ic" aria-hidden="true"></span><span class="menu-tx">Menu</span></button>
+  <nav id="site-nav" aria-label="Main">
+    <a class="nav-cos" href="/cosmos/">Cosmos Live</a>
     <a href="/#log">Transmissions</a>
     <a href="/live/">Live Radar</a>
     <a href="/ideas/">Ideas Lab</a>
@@ -172,8 +174,8 @@
 <section class="sub-band wrap" aria-labelledby="sub-h">
   <div>
     <p class="kicker">The newroboscience letter</p>
-    <h2 id="sub-h">New research, in your inbox every other morning</h2>
-    <p>Every other day at about 10 AM New York time: the newest posts from ${BRAND}, fresh papers from around the world, and new open ideas from ${AUTHOR}. Free, and you can unsubscribe anytime.</p>
+    <h2 id="sub-h">New research, in your inbox every Monday and Thursday</h2>
+    <p>Monday and Thursday mornings, New York time: the newest posts from ${BRAND}, fresh papers from around the world, and new open ideas from ${AUTHOR}. Free, and you can unsubscribe anytime.</p>
   </div>
   ${subForm("sub-email-band")}
 </section>`;
@@ -184,7 +186,7 @@
     <p class="foot-brand">${BRAND}</p>
     <p>Written and curated by <a href="/about/">${AUTHOR}</a>. Every transmission credits the scientists and sources behind the research it covers.</p>
   </div>
-  <div class="foot-links"><a href="mailto:${EMAIL}">${EMAIL}</a><a href="/live/">Live Research Radar</a><a href="/ideas/">Ideas Lab</a><a href="/research/">Research</a><a href="/about/#contact">Contact</a><a href="/subscribe/">Newsletter</a><a href="/feed.xml">RSS feed</a><a href="/about/">About</a><a href="/#log">All transmissions</a></div>
+  <div class="foot-links"><a href="mailto:${EMAIL}">${EMAIL}</a><a href="/cosmos/">Cosmos Live</a><a href="/live/">Live Research Radar</a><a href="/ideas/">Ideas Lab</a><a href="/research/">Research</a><a href="/about/#contact">Contact</a><a href="/subscribe/">Newsletter</a><a href="/feed.xml">RSS feed</a><a href="/about/">About</a><a href="/#log">All transmissions</a></div>
   <p class="foot-copy">© ${year} ${AUTHOR}. Cover art is generated uniquely for each post; photos are credited to their owners.</p>
 </footer>
 <script src="/assets/app.js?v=${ASSET_V}" defer></script>
@@ -234,6 +236,16 @@
   </div>
   <div id="orbit-tip" role="status"></div>
   <script>window.ORBIT=${orbit};</script>
+</section>
+
+<section class="cos-banner wrap" aria-labelledby="cos-h">
+  <div>
+    <p class="kicker"><i></i>New · Cosmos Live by ${AUTHOR}</p>
+    <h2 id="cos-h"><a href="/cosmos/">Watch space, live</a></h2>
+    <p>Earth from the space station, NASA's antennas talking to distant spacecraft, today's Sun, fresh photos from Mars and the asteroids passing this week, on one page.</p>
+    <a class="btn" href="/cosmos/">Watch NASA feeds on Cosmos Live</a>
+  </div>
+  <ul><li>Space station cameras</li><li>Deep Space Network</li><li>3D solar system</li><li>The Sun today</li><li>Mars photos</li><li>Asteroid passes</li></ul>
 </section>
 
 <section class="press-banner wrap" aria-label="In the press">
@@ -497,6 +509,11 @@
 </main>` + foot(year);
   }
 
+  function renderCosmos(html, year) {
+    const ld = { "@context": "https://schema.org", "@type": "WebPage", name: "Cosmos Live", url: SITE + "/cosmos/", description: "Live space feeds and near-real-time space data from official public sources.", author: { "@id": SITE + "/#viraj" }, publisher: { "@id": SITE + "/#org" } };
+    return head(`Cosmos Live: ISS camera, Sun, Mars and asteroids | ${BRAND}`, `Watch live NASA views of Earth from the space station, the Deep Space Network, today's Sun, new Mars photos and passing asteroids. Put together by ${AUTHOR}.`, "/cosmos/", ld) + "\n" + html + foot(year).replace("</body>", `<script src="/assets/cosmos.js?v=${ASSET_V}" defer></script>\n</body>`);
+  }
+
   function simplePage(path, title, desc, kicker, h1, html, year) {
     return head(`${title} | ${BRAND}`, desc, path) + `
 <main id="main" class="wrap-narrow about">
@@ -538,12 +555,12 @@
 
   function renderSubPages(year) {
     const out = {};
-    out["subscribe/index.html"] = simplePage("/subscribe/", "Subscribe to the newsletter", `Get the newroboscience newsletter by ${AUTHOR}: new research in robotics, aerospace and biotech, every other morning.`, "Newsletter", "Get new research in your inbox",
-      `<p class="post-dek">Every other day at about 10 AM New York time, ${AUTHOR} sends a short email with the newest ${BRAND} posts, a handful of freshly published papers from around the world, and new concepts from the Ideas Lab.</p>
-  <div class="prose"><ul><li>Free, no spam, roughly 3 to 4 emails a week.</li><li>Your email is used only to send this newsletter and is never sold or shared.</li><li>Unsubscribe anytime with one click from any email, or on the <a href="/unsubscribe/">unsubscribe page</a>.</li></ul></div>
+    out["subscribe/index.html"] = simplePage("/subscribe/", "Subscribe to the newsletter", `Get the newroboscience newsletter by ${AUTHOR}: new research in robotics, aerospace and biotech, every Monday and Thursday.`, "Newsletter", "Get new research in your inbox",
+      `<p class="post-dek">On Monday and Thursday mornings, New York time, ${AUTHOR} sends a short email with the newest ${BRAND} posts, a handful of freshly published papers from around the world, and new concepts from the Ideas Lab.</p>
+  <div class="prose"><ul><li>Free, no spam, usually two emails a week.</li><li>Your email is used only to send this newsletter and is never sold or shared.</li><li>Unsubscribe anytime with one click from any email, or on the <a href="/unsubscribe/">unsubscribe page</a>.</li></ul></div>
   ${subForm("sub-email-page")}`, year);
     out["subscribed/index.html"] = simplePage("/subscribed/", "You're subscribed", "Thanks for subscribing.", "Newsletter", "You're on the list",
-      `<p class="post-dek">Thanks for subscribing. Your first newsletter will arrive with the next issue, about 10 AM New York time. If it doesn't show up, check your spam or promotions folder and mark it as safe.</p><a class="btn" href="/">Back to the observatory</a>`, year);
+      `<p class="post-dek">Thanks for subscribing. Your first newsletter will arrive with the next issue, on a Monday or Thursday morning, New York time. If it doesn't show up, check your spam or promotions folder and mark it as safe.</p><a class="btn" href="/">Back to the observatory</a>`, year);
     out["unsubscribe/index.html"] = simplePage("/unsubscribe/", "Unsubscribe", "Unsubscribe from the newroboscience newsletter.", "Newsletter", "Unsubscribe",
       `<p class="post-dek">Sorry to see you go. Enter the email address you subscribed with and you'll be removed before the next issue.</p>
   <form class="sub-form" name="unsubscribe" method="POST" action="/unsubscribed/" data-netlify="true" netlify-honeypot="bot-field">
@@ -559,7 +576,7 @@
   }
 
   function build(stored, assets) {
-    { let h = 2166136261; for (const ch of assets.style + assets.app) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } ASSET_V = (h >>> 0).toString(36); }
+    { let h = 2166136261; for (const ch of assets.style + assets.app + (assets.cosmosJs || "")) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } ASSET_V = (h >>> 0).toString(36); }
     if (!Array.isArray(stored) || !stored.length) throw new Error("no posts");
     const seen = new Set();
     const posts = stored.map((p, i) => {
@@ -578,6 +595,7 @@
     out["about/index.html"] = renderAbout(posts, ideas, prof, year);
     out["ideas/index.html"] = renderIdeas(ideas, year);
     out["live/index.html"] = renderLive(year);
+    if (assets.cosmos) { out["cosmos/index.html"] = renderCosmos(assets.cosmos, year); out["assets/cosmos.js"] = assets.cosmosJs; }
     Object.assign(out, renderSubPages(year));
     out[`press/${PRESS.slug}/index.html`] = renderPress(year);
     for (const p of posts) {
@@ -591,7 +609,7 @@
 <pubDate>${rfcDate(p.date)}</pubDate>
 <dc:creator>${AUTHOR}</dc:creator><category>${FIELDS[p.field].name}</category><description>${esc(p.dek)}</description></item>`).join("")}
 </channel></rss>`;
-    const urls = [["/", posts[0].date], ["/about/", posts[0].date], ["/ideas/", [posts[0].date].concat(ideas.map(d => d.date)).sort().pop()], ["/live/", posts[0].date], ["/viraj-lab/", posts[0].date], ["/subscribe/", posts[0].date], ["/research/", posts[0].date], [`/press/${PRESS.slug}/`, PRESS.date]].concat(works.map(w => [`/research/${w.slug}/`, /^\d{4}-\d{2}-\d{2}$/.test(w.date) ? w.date : posts[0].date])).concat(posts.map(p => [p.url, p.date]));
+    const urls = [["/", posts[0].date], ["/about/", posts[0].date], ["/ideas/", [posts[0].date].concat(ideas.map(d => d.date)).sort().pop()], ["/cosmos/", posts[0].date], ["/live/", posts[0].date], ["/viraj-lab/", posts[0].date], ["/subscribe/", posts[0].date], ["/research/", posts[0].date], [`/press/${PRESS.slug}/`, PRESS.date]].concat(works.map(w => [`/research/${w.slug}/`, /^\d{4}-\d{2}-\d{2}$/.test(w.date) ? w.date : posts[0].date])).concat(posts.map(p => [p.url, p.date]));
     out["sitemap.xml"] = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(([u, d]) => `<url><loc>${SITE}${u}</loc><lastmod>${d}</lastmod></url>`).join("")}</urlset>`;
     out["5b49c399cb50cf75300218faee9e185b.txt"] = "5b49c399cb50cf75300218faee9e185b"; // IndexNow key (Bing, Yandex, Seznam)
     out["robots.txt"] = `User-agent: *\nAllow: /\nDisallow: /_source/\nSitemap: ${SITE}/sitemap.xml\n`;
@@ -618,7 +636,7 @@
     const fs = require("fs"), path = require("path"), here = __dirname;
     const [postsPath = path.join(here, "../content/posts.json"), outDir = path.join(here, "../dist")] = process.argv.slice(2);
     const files = build(JSON.parse(fs.readFileSync(postsPath, "utf8")), {
-      style: fs.readFileSync(path.join(here, "style.css"), "utf8"), app: fs.readFileSync(path.join(here, "app.js"), "utf8"), profile: JSON.parse(fs.readFileSync(path.join(here, "../content/profile.json"), "utf8")), ideas: JSON.parse(fs.readFileSync(path.join(here, "../content/ideas.json"), "utf8")), research: fs.existsSync(path.join(here, "../content/research.json")) ? JSON.parse(fs.readFileSync(path.join(here, "../content/research.json"), "utf8")) : [], virajLab: fs.readFileSync(path.join(here, "viraj-lab.html"), "utf8"),
+      style: fs.readFileSync(path.join(here, "style.css"), "utf8"), app: fs.readFileSync(path.join(here, "app.js"), "utf8"), profile: JSON.parse(fs.readFileSync(path.join(here, "../content/profile.json"), "utf8")), ideas: JSON.parse(fs.readFileSync(path.join(here, "../content/ideas.json"), "utf8")), research: fs.existsSync(path.join(here, "../content/research.json")) ? JSON.parse(fs.readFileSync(path.join(here, "../content/research.json"), "utf8")) : [], cosmos: fs.readFileSync(path.join(here, "cosmos.html"), "utf8"), cosmosJs: fs.readFileSync(path.join(here, "cosmos.js"), "utf8"), virajLab: fs.readFileSync(path.join(here, "viraj-lab.html"), "utf8"),
     });
     fs.rmSync(outDir, { recursive: true, force: true });
     for (const [rel, txt] of Object.entries(files)) { const p = path.join(outDir, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, txt); }

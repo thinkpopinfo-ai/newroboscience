@@ -12,6 +12,7 @@ const { execSync } = require("child_process");
 const CYCLE_START_DAY = 11;   // Netlify billing cycle restarts on this day of the month
 const MAX_SCHEDULED = 8;      // scheduled Mon/Thu publishes per cycle
 const MAX_MANUAL = 1;         // "[publish]" deploys per cycle
+const EXTRA_MANUAL = { "2026-12-11": 1 }; // one-off extras by cycle start date (Dec 31, 2026: Viraj asked for Cosmos Live to go live the same day; +15 credits)
 
 const skip = why => { console.log(`Skipping production build: ${why}`); process.exit(0); };
 const build = why => { console.log(`Building: ${why}`); process.exit(1); };
@@ -36,8 +37,9 @@ try {
   if (msg.includes("[publish]")) {
     const since = cycleStart.toISOString().slice(0, 10);
     const used = git(`log --since=${since}T05:00:00Z --format=%B%x00`).split("\0").filter(m => m.includes("[publish]")).length;
-    if (used <= MAX_MANUAL) build(`[publish] #${used} of ${MAX_MANUAL} this cycle`);
-    skip(`[publish] limit (${MAX_MANUAL} per cycle) already used; goes live at the next scheduled publish`);
+    const maxManual = MAX_MANUAL + (EXTRA_MANUAL[since] || 0);
+    if (used <= maxManual) build(`[publish] #${used} of ${maxManual} this cycle`);
+    skip(`[publish] limit (${maxManual} per cycle) already used; goes live at the next scheduled publish`);
   }
 
   // Scheduled window: Mon/Thu 07:30-08:59

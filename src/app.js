@@ -1,3 +1,14 @@
+// Phone and tablet menu
+(() => {
+  const b = document.querySelector(".menu-btn"), n = document.getElementById("site-nav");
+  if (!b || !n) return;
+  const set = o => { n.classList.toggle("open", o); b.setAttribute("aria-expanded", o); b.querySelector(".menu-tx").textContent = o ? "Close" : "Menu"; };
+  b.addEventListener("click", () => set(!n.classList.contains("open")));
+  n.addEventListener("click", e => { if (e.target.closest("a")) set(false); });
+  document.addEventListener("click", e => { if (!e.target.closest(".topbar")) set(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && n.classList.contains("open")) { set(false); b.focus(); } });
+})();
+
 // newroboscience — orbital signal map, filters, reading progress, live clock
 (() => {
   const clock = document.getElementById("utc");
